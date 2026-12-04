@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nawfal Abdul Kadar F — Aspiring DevOps &amp; Cloud Engineer</title>
+<meta name="description" content="Portfolio of Nawfal Abdul Kadar F — Computer Science Engineering student, aspiring DevOps and Cloud Engineer based in Chennai.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============ TOKENS ============ */
+  :root{
+    --ivory:      #EAE6DC;
+    --ivory-soft: #F2EFE7;
+    --ivory-deep: #DCD6C6;
+    --sage:       #A8B5A0;
+    --sage-deep:  #7C8C73;
+    --olive:      #343D35;
+    --ink:        #1D221E;
+    --paper:      #FAF9F4;
+    --line:       rgba(29,34,30,0.14);
+    --line-soft:  rgba(29,34,30,0.08);
+    --nav-h:      84px;
+    --maxw:       1180px;
+    --ease:       cubic-bezier(.22,.61,.36,1);
+  }
+
+  *,*::before,*::after{ box-sizing:border-box; }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion:reduce){
+    html{ scroll-behavior:auto; }
+    *,*::before,*::after{ animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  body{
+    margin:0;
+    background:var(--ivory);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  h1,h2,h3,h4{ font-family:'Fraunces', serif; font-weight:500; margin:0; color:var(--olive); letter-spacing:-0.01em; }
+  p{ margin:0; }
+  a{ color:inherit; text-decoration:none; }
+  img{ max-width:100%; display:block; }
+  button{ font-family:inherit; cursor:pointer; }
+  ul{ margin:0; padding:0; list-style:none; }
+
+  :focus-visible{ outline:2px solid var(--olive); outline-offset:3px; }
+
+  .wrap{ max-width:var(--maxw); margin:0 auto; padding:0 clamp(1.25rem, 5vw, 3rem); }
+
+  .section-head{ max-width:640px; margin-bottom:clamp(2.25rem,5vw,3.5rem); }
+  .section-head .kicker{ display:block; font-size:0.8rem; letter-spacing:0.04em; color:var(--sage-deep); margin-bottom:0.6rem; font-weight:500; }
+  .section-head h2{ font-size:clamp(1.9rem,4vw,2.75rem); line-height:1.1; }
+  .section-head p{ margin-top:0.9rem; color:var(--ink); opacity:0.75; max-width:52ch; }
+
+  section{ padding:clamp(4rem,9vw,7.5rem) 0; position:relative; }
+  .divider-top{ border-top:1px solid var(--line); }
+  .bg-deep{ background:var(--ivory-deep); }
+  .bg-ink{ background:var(--ink); color:var(--ivory-soft); }
+  .bg-ink h2, .bg-ink h3, .bg-ink h4{ color:var(--ivory-soft); }
+
+  .btn{
+    display:inline-flex; align-items:center; gap:0.5rem;
+    padding:0.85rem 1.6rem; border-radius:1px;
+    font-size:0.95rem; font-weight:500; border:1px solid transparent;
+    transition:background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease);
+  }
+  .btn-primary{ background:var(--olive); color:var(--ivory-soft); }
+  .btn-primary:hover{ background:var(--ink); transform:translateY(-2px); }
+  .btn-ghost{ border-color:var(--olive); color:var(--olive); }
+  .btn-ghost:hover{ background:var(--olive); color:var(--ivory-soft); transform:translateY(-2px); }
+  .btn[disabled],.btn.is-disabled{ opacity:0.45; pointer-events:none; }
+
+  /* ============ NAV ============ */
+  .site-nav{
+    position:fixed; top:0; left:0; right:0; z-index:100;
+    height:var(--nav-h); display:flex; align-items:center;
+    background:rgba(234,230,220,0.82);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid transparent;
+    transition:border-color .3s var(--ease), background .3s var(--ease);
+  }
+  .site-nav.is-scrolled{ border-bottom-color:var(--line); background:rgba(234,230,220,0.95); }
+  .nav-inner{ width:100%; display:flex; align-items:center; justify-content:space-between; }
+  .nav-mark{ font-family:'Fraunces',serif; font-size:1rem; font-weight:600; letter-spacing:0.1em; color:var(--olive); text-transform:uppercase; }
+  .nav-links{ display:flex; gap:clamp(1.25rem,2.5vw,2.25rem); }
+  .nav-links a{ font-size:0.72rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--olive); font-weight:500; position:relative; padding:0.25rem 0; }
+  .nav-links a::after{ content:""; position:absolute; left:0; right:100%; bottom:0; height:1px; background:var(--olive); transition:right .3s var(--ease); }
+  .nav-links a:hover::after, .nav-links a.is-active::after{ right:0; }
+  .nav-cta{ display:flex; align-items:center; gap:0; }
+
+  .nav-toggle{
+    display:none; width:40px; height:40px; background:none; border:none;
+    position:relative; z-index:110;
+  }
+  .nav-toggle span, .nav-toggle span::before, .nav-toggle span::after{
+    content:""; position:absolute; left:8px; right:8px; height:1.5px; background:var(--olive);
+    transition:transform .3s var(--ease), opacity .3s var(--ease);
+  }
+  .nav-toggle span{ top:19px; }
+  .nav-toggle span::before{ top:-7px; }
+  .nav-toggle span::after{ top:7px; }
+  .nav-toggle[aria-expanded="true"] span{ background:transparent; }
+  .nav-toggle[aria-expanded="true"] span::before{ transform:translateY(7px) rotate(45deg); }
+  .nav-toggle[aria-expanded="true"] span::after{ transform:translateY(-7px) rotate(-45deg); }
+
+  .nav-mobile{
+    position:fixed; inset:0; top:var(--nav-h); z-index:95;
+    background:var(--ivory); transform:translateY(-8px);
+    opacity:0; visibility:hidden; pointer-events:none;
+    transition:opacity .3s var(--ease), transform .3s var(--ease), visibility .3s;
+    display:flex; flex-direction:column; justify-content:center; gap:1.75rem; padding:2rem clamp(1.25rem,6vw,3rem);
+  }
+  .nav-mobile.is-open{ opacity:1; visibility:visible; pointer-events:auto; transform:translateY(0); }
+  .nav-mobile a{ font-family:'Fraunces',serif; font-size:2rem; color:var(--olive); }
+  .nav-mobile a.nav-mobile-cta{ font-family:'Inter',sans-serif; font-size:0.95rem; color:var(--ivory-soft); margin-top:1rem; }
+
+  @media (max-width:860px){
+    .nav-links, .nav-cta .btn-ghost{ display:none; }
+    .nav-toggle{ display:block; }
+  }
+
+  /* ============ HERO (editorial — Figma) ============ */
+  .hero{
+    position:relative; height:100vh; min-height:580px;
+    overflow:hidden; background:var(--ivory);
+    display:flex; flex-direction:column;
+    padding-top:var(--nav-h);
+  }
+
+  /* Inner body — everything positions inside here */
+  .hero-body{
+    flex:1; position:relative; overflow:hidden;
+  }
+
+  /* ── Full-width name band ── */
+  .hero-name-band{
+    position:absolute;
+    left:0;
+    right:0;
+    top:5%;
+    transform:translateY(-20px);
+    padding:0 2rem;
+    z-index:1;
+    pointer-events:none;
+    user-select:none;
+}
+  .hero-name-row{
+    display:flex;
+    justify-content:center;
+    align-items:baseline;
+    gap:0.15em;
+    white-space:nowrap;
+    font-family:'Fraunces',serif;
+    font-weight:400;
+    font-size:clamp(2rem,6.3vw,6.5rem);
+    color:var(--olive);
+    letter-spacing:0.015em;
+    line-height:1;
+}
+
+  /* ── Portrait ── */
+  .hero-portrait-wrap{
+    position:absolute;
+    right:12.5%; top:0; bottom:42px;
+    width: clamp(320px, 39vw, 650px);
+    z-index:3;
+    display:flex; align-items:flex-end;
+  }
+  .hero-portrait-wrap img{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    object-position:center bottom;
+    display:block;
+    mix-blend-mode:multiply;
+}
+
+  /* ── CTA card (left) ── */
+  .hero-card{
+    position:absolute;
+    left: 20%;
+    top:50%; transform:translateY(-48%);
+    z-index:4;
+    width:clamp(185px,17vw,235px);
+    background:var(--ivory);
+    border:1px solid var(--line);
+    padding:1rem 1.1rem 1.2rem;
+  }
+  .hero-card-header{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-bottom:0.65rem;
+  }
+  .hero-card-label{
+    font-size:0.6rem; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--olive); font-weight:600;
+  }
+  .hero-card-icon{
+    width:14px; height:14px; border:1px solid var(--line);
+    display:inline-flex; align-items:center; justify-content:center;
+    font-size:0.55rem; color:var(--sage-deep); flex-shrink:0;
+    font-family:'Inter',sans-serif;
+  }
+  .hero-card-rule{ border:none; border-top:1px solid var(--line); margin:0 0 0.9rem; }
+  .hero-card-tagline{
+    font-size:0.78rem; line-height:1.55;
+    color:var(--ink); margin-bottom:1.1rem;
+  }
+  .hero-card .cta-block a{
+    display:block; width:100%; text-align:center;
+    font-size:0.68rem; letter-spacing:0.07em; text-transform:uppercase;
+    padding:0.7rem 0.5rem; font-weight:600;
+    transition:background .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease);
+    text-decoration:none;
+  }
+  .hero-card .cta-primary{
+    background:var(--olive); color:var(--ivory-soft);
+    border:1px solid var(--olive); margin-bottom:0.5rem;
+  }
+  .hero-card .cta-primary:hover{ background:var(--ink); border-color:var(--ink); }
+  .hero-card .cta-secondary{
+    border:1px solid var(--olive); color:var(--olive); background:transparent;
+  }
+  .hero-card .cta-secondary:hover{ background:var(--olive); color:var(--ivory-soft); }
+
+  /* ── Corner decorative marks ── */
+  .hero-corner{
+    position:absolute; width:20px; height:20px;
+    border:1px solid rgba(52,61,53,0.3); z-index:2; pointer-events:none;
+  }
+  .hc-tl{ top:1.1rem;  left:clamp(1.5rem,3.5vw,3.5rem); }
+  .hc-tr{ top:1.1rem;  right:clamp(1.5rem,3.5vw,3.5rem); }
+  .hc-bl{ bottom:calc(42px + 1.1rem); left:clamp(1.5rem,3.5vw,3.5rem); }
+  .hc-br{ bottom:calc(42px + 1.1rem); right:clamp(1.5rem,3.5vw,3.5rem); }
+
+  /* ── Bottom status bar ── */
+  .hero-bottom{
+    position:absolute; bottom:0; left:0; right:0;
+    height:42px; border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:center;
+    padding:0 clamp(1.5rem,3.5vw,3.5rem);
+    z-index:5; background:var(--ivory);
+  }
+  .hero-bottom-role{
+    font-size:0.6rem; letter-spacing:0.1em;
+    text-transform:uppercase; color:var(--olive); font-weight:600;
+  }
+  .hero-bottom-name{
+    font-size:0.6rem; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--olive); opacity:0.6;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width:960px){
+    .hero-name-row{ font-size:clamp(1.6rem,7.5vw,5rem); }
+    .hero-portrait-wrap{ right:12%; width:clamp(180px,36vw,320px); }
+    .hero-card{ width:clamp(165px,32vw,210px); left:1.25rem; }
+  }
+  @media (max-width:640px){
+    .hero-name-row{ font-size:clamp(1.1rem,9vw,2.5rem); letter-spacing:0.01em; }
+    .hero-portrait-wrap{ right:4%; width:40vw; }
+    .hero-card{ width:clamp(135px,38vw,170px); left:0.5rem; padding:0.75rem 0.85rem 0.9rem; }
+    .hero-card-tagline{ font-size:0.7rem; margin-bottom:0.8rem; }
+    .hero-card .cta-block a{ font-size:0.58rem; padding:0.6rem 0.3rem; }
+    .hero-bottom-role, .hero-bottom-name{ font-size:0.5rem; letter-spacing:0.06em; }
+  }
+
+  /* ============ ABOUT ============ */
+  .about-grid{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:clamp(2.5rem,6vw,5rem); align-items:center; }
+  .about-portrait{ position:relative; }
+  .about-portrait img{ width:100%; border-radius:2px; }
+  .about-portrait::before{
+    content:""; position:absolute; top:18px; left:18px; right:-18px; bottom:-18px;
+    border:1px solid var(--sage-deep); z-index:-1;
+  }
+  .about-copy p + p{ margin-top:1.1rem; }
+  .about-copy .lede{ font-size:1.05rem; color:var(--ink); opacity:0.85; }
+  .about-meta{ margin-top:2.25rem; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem; border-top:1px solid var(--line); padding-top:1.5rem; }
+  .about-meta dt{ font-size:0.78rem; color:var(--sage-deep); font-weight:600; letter-spacing:0.02em; }
+  .about-meta dd{ margin:0.3rem 0 0; font-family:'Fraunces',serif; font-size:1.05rem; color:var(--olive); }
+
+  @media (max-width:860px){
+    .about-grid{ grid-template-columns:1fr; }
+    .about-portrait{ max-width:320px; margin:0 auto 1rem; }
+  }
+
+  /* ============ SKILLS ============ */
+  .skills-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:0; border-top:1px solid var(--line); border-left:1px solid var(--line); }
+  .skill-group{ border-right:1px solid var(--line); border-bottom:1px solid var(--line); padding:1.75rem 1.6rem; }
+  .skill-group h3{ font-size:1.05rem; margin-bottom:1rem; }
+  .skill-group li{ font-size:0.92rem; padding:0.4rem 0; color:var(--ink); opacity:0.82; border-top:1px solid var(--line-soft); }
+  .skill-group li:first-child{ border-top:none; }
+  @media (max-width:860px){ .skills-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .skills-grid{ grid-template-columns:1fr; } }
+
+  /* ============ WORK ============ */
+  .project{ display:grid; grid-template-columns:1.15fr 0.85fr; gap:clamp(2rem,5vw,4rem); align-items:start; }
+  .project + .project{ margin-top:clamp(3.5rem,7vw,5.5rem); padding-top:clamp(3.5rem,7vw,5.5rem); border-top:1px solid var(--line); }
+  .project-media{ position:relative; }
+  .project-shot{ border:1px solid var(--line); background:var(--paper); overflow:hidden; }
+  .project-shot img{ width:100%; display:block; }
+  .project-tabs{ display:flex; gap:0.5rem; margin-top:0.85rem; }
+  .project-tabs button{
+    flex:1; background:none; border:1px solid var(--line); color:var(--olive);
+    font-size:0.82rem; padding:0.55rem 0.5rem; font-family:'Inter',sans-serif; transition:background .25s,color .25s;
+  }
+  .project-tabs button.is-active{ background:var(--olive); color:var(--ivory-soft); border-color:var(--olive); }
+  .project-title{ font-size:clamp(1.5rem,3vw,2.1rem); }
+  .project-status{ display:inline-block; font-size:0.75rem; font-weight:600; letter-spacing:0.02em; color:var(--sage-deep); border:1px solid var(--sage-deep); padding:0.2rem 0.6rem; margin-bottom:0.9rem; }
+  .project-desc{ margin-top:0.9rem; color:var(--ink); opacity:0.82; }
+  .project-list{ margin-top:1.1rem; }
+  .project-list li{ font-size:0.92rem; padding:0.4rem 0 0.4rem 1rem; position:relative; opacity:0.85; }
+  .project-list li::before{ content:"—"; position:absolute; left:0; color:var(--sage-deep); }
+  .project-tags{ display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:1.25rem; }
+  .project-tags span{ font-size:0.78rem; border:1px solid var(--line); padding:0.3rem 0.7rem; color:var(--ink); opacity:0.75; }
+  .project-link{ margin-top:1.4rem; font-size:0.9rem; color:var(--sage-deep); display:inline-flex; align-items:center; gap:0.4rem; }
+
+  .project-minor{ display:grid; grid-template-columns:1fr; gap:0.6rem; }
+  .project-minor .project-title{ font-size:1.3rem; }
+
+  @media (max-width:860px){ .project{ grid-template-columns:1fr; } }
+
+  /* ============ CREDENTIALS ============ */
+  .cred-layout{ display:grid; grid-template-columns:0.9fr 1.3fr; gap:clamp(2rem,5vw,3.5rem); align-items:start; }
+  .cred-group-label{ font-size:0.76rem; letter-spacing:0.03em; color:var(--sage-deep); font-weight:600; margin:1.4rem 0 0.5rem; }
+  .cred-group-label:first-child{ margin-top:0; }
+  .cred-tab{
+    width:100%; display:flex; align-items:center; gap:0.9rem; text-align:left;
+    background:none; border:none; border-bottom:1px solid var(--line-soft);
+    padding:0.85rem 0.25rem; color:var(--ink);
+  }
+  .cred-tab .num{ font-family:'Fraunces',serif; font-size:0.95rem; color:var(--sage-deep); width:1.6rem; flex-shrink:0; }
+  .cred-tab .meta{ display:block; font-size:0.78rem; opacity:0.6; margin-top:0.15rem; }
+  .cred-tab.is-active{ color:var(--olive); }
+  .cred-tab.is-active .num{ color:var(--olive); }
+  .cred-tab.is-active .title-text{ text-decoration:underline; text-underline-offset:4px; text-decoration-color:var(--sage-deep); }
+
+  .cred-preview{ border:1px solid var(--line); background:var(--paper); padding:clamp(1rem,2.5vw,1.75rem); }
+  .cred-preview-frame{ border:1px solid var(--line-soft); overflow:hidden; background:#fff; }
+  .cred-preview-frame img{ width:100%; display:block; }
+  .cred-caption{ margin-top:1.1rem; display:flex; justify-content:space-between; gap:1rem; flex-wrap:wrap; }
+  .cred-caption h3{ font-size:1.2rem; }
+  .cred-caption p{ font-size:0.85rem; opacity:0.68; margin-top:0.25rem; }
+
+  @media (max-width:860px){ .cred-layout{ grid-template-columns:1fr; } }
+
+  /* ============ EDUCATION ============ */
+  .edu-row{ display:grid; grid-template-columns:140px 1fr 160px; gap:1.5rem; padding:1.6rem 0; border-top:1px solid var(--line); align-items:baseline; }
+  .edu-row:last-child{ border-bottom:1px solid var(--line); }
+  .edu-year{ font-family:'Fraunces',serif; color:var(--sage-deep); font-size:0.95rem; }
+  .edu-main h3{ font-size:1.15rem; }
+  .edu-main p{ font-size:0.88rem; opacity:0.68; margin-top:0.3rem; }
+  .edu-score{ text-align:right; font-size:0.9rem; color:var(--olive); font-weight:500; }
+  @media (max-width:640px){
+    .edu-row{ grid-template-columns:1fr; gap:0.35rem; }
+    .edu-score{ text-align:left; }
+  }
+
+  /* ============ RESUME ============ */
+  .resume-box{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:clamp(2rem,5vw,4rem); align-items:center; }
+  .resume-preview{ border:1px solid var(--line); background:var(--paper); overflow:hidden; box-shadow:4px 8px 24px rgba(29,34,30,0.12); }
+  .resume-preview img{ width:100%; height:auto; display:block; }
+  .resume-copy p{ opacity:0.78; }
+  .resume-actions{ margin-top:1.5rem; display:flex; gap:0.9rem; flex-wrap:wrap; }
+  @media (max-width:860px){ .resume-box{ grid-template-columns:1fr; } .resume-preview{ max-width:300px; margin:0 auto; } }
+
+  /* ============ CONTACT ============ */
+  .contact-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:clamp(2.5rem,6vw,4rem); }
+  @media (max-width:860px){ .contact-grid{ grid-template-columns:1fr; } .contact-info{ margin-bottom:0.5rem; } }
+  .contact-info dl{ margin-top:1.75rem; }
+  .contact-info .row{ padding:1rem 0; border-top:1px solid var(--line); }
+  .contact-info .row:last-child{ border-bottom:1px solid var(--line); }
+  .contact-info dt{ font-size:0.76rem; color:var(--sage-deep); letter-spacing:0.02em; font-weight:600; }
+  .contact-info dd{ margin:0.3rem 0 0; font-family:'Fraunces',serif; font-size:1.1rem; }
+  .contact-info dd a:hover{ text-decoration:underline; text-decoration-color:var(--sage); }
+
+  .field{ margin-bottom:1.25rem; }
+  .field label{ display:block; font-size:0.8rem; margin-bottom:0.4rem; color:var(--ivory-soft); opacity:0.8; }
+  .field input, .field textarea{
+    width:100%; background:transparent; border:none; border-bottom:1px solid rgba(250,249,244,0.35);
+    color:var(--ivory-soft); font-family:'Inter',sans-serif; font-size:0.97rem; padding:0.6rem 0.1rem;
+    transition:border-color .25s;
+  }
+  .field input::placeholder, .field textarea::placeholder{ color:rgba(250,249,244,0.4); }
+  .field input:focus, .field textarea:focus{ border-color:var(--sage); outline:none; }
+  .field textarea{ resize:vertical; min-height:100px; }
+  .field-error{ display:block; font-size:0.76rem; color:#D9A692; margin-top:0.35rem; min-height:1em; }
+  .form-note{ font-size:0.8rem; opacity:0.55; margin-top:1rem; }
+  .form-status{ font-size:0.85rem; margin-top:1rem; color:var(--sage); min-height:1.2em; }
+
+  /* ============ FOOTER ============ */
+  .site-footer{ background:var(--ink); color:var(--ivory-soft); padding:clamp(3rem,6vw,4.5rem) 0 1.75rem; }
+  .footer-top{ display:flex; flex-wrap:wrap; justify-content:space-between; gap:2.5rem; padding-bottom:2.5rem; border-bottom:1px solid rgba(250,249,244,0.15); }
+  .footer-mark{ font-family:'Fraunces',serif; font-size:1.5rem; }
+  .footer-tag{ font-size:0.85rem; opacity:0.6; margin-top:0.5rem; max-width:30ch; }
+  .footer-cols{ display:flex; gap:clamp(2rem,6vw,4.5rem); flex-wrap:wrap; }
+  .footer-col h4{ color:var(--ivory-soft); font-size:0.78rem; letter-spacing:0.02em; opacity:0.55; margin-bottom:0.9rem; font-family:'Inter',sans-serif; font-weight:600; }
+  .footer-col a{ display:block; font-size:0.9rem; padding:0.3rem 0; opacity:0.85; }
+  .footer-col a:hover{ opacity:1; text-decoration:underline; text-decoration-color:var(--sage); }
+  .footer-bottom{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem; padding-top:1.75rem; font-size:0.8rem; opacity:0.55; }
+  .back-top{ display:inline-flex; align-items:center; gap:0.5rem; border:1px solid rgba(250,249,244,0.3); padding:0.5rem 1rem; font-size:0.8rem; opacity:1; color:var(--ivory-soft); transition:background .25s; }
+  .back-top:hover{ background:rgba(250,249,244,0.1); }
+
+  .reveal{ opacity:0; transform:translateY(22px); transition:opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal.is-visible{ opacity:1; transform:translateY(0); }
+</style>
+</head>
+<body>
+
+<header class="site-nav" id="siteNav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="nav-mark">NAWFAL</a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#top" data-scroll>Home</a>
+      <a href="#about" data-scroll>About</a>
+      <a href="#skills" data-scroll>Skills</a>
+      <a href="#work" data-scroll>Projects</a>
+      <a href="#contact" data-scroll>Contact</a>
+    </nav>
+    <div class="nav-cta">
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMobile"><span></span></button>
+    </div>
+  </div>
+</header>
+<!-- Kept outside <header> deliberately: the header's backdrop-filter creates a
+     containing block for position:fixed descendants, which would otherwise
+     collapse this menu's height instead of letting it cover the viewport. -->
+<div class="nav-mobile" id="navMobile">
+  <a href="#top" data-scroll>Home</a>
+  <a href="#about" data-scroll>About</a>
+  <a href="#skills" data-scroll>Skills</a>
+  <a href="#work" data-scroll>Projects</a>
+  <a href="#credentials" data-scroll>Credentials</a>
+  <a href="#education" data-scroll>Education</a>
+  <a href="#contact" data-scroll>Contact</a>
+  <a href="assets/docs/Nawfal-Resume.pdf" download="Nawfal-Abdul-Kadar-F-Resume.pdf" class="btn btn-primary nav-mobile-cta">Download Résumé</a>
+</div>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-body">
+
+      <!-- Full-width name band — sits behind portrait -->
+      <div class="hero-name-band" aria-hidden="true">
+        <div class="hero-name-row">
+          <span>NAWFAL</span><span>ABDUL</span><span>KADAR</span><span>F</span>
+        </div>
+      </div>
+
+      <!-- Four corner decorative marks -->
+      <div class="hero-corner hc-tl" aria-hidden="true"></div>
+      <div class="hero-corner hc-tr" aria-hidden="true"></div>
+      <div class="hero-corner hc-bl" aria-hidden="true"></div>
+      <div class="hero-corner hc-br" aria-hidden="true"></div>
+
+      <!-- Portrait (bust crop) — in front of name text -->
+      <div class="hero-portrait-wrap">
+        <img src="assets/images/hero-portrait.png" alt="Portrait of Nawfal Abdul Kadar F" width="1088" height="956">
+      </div>
+
+      <!-- CTA card — left side -->
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <span class="hero-card-label">Portfolio Actions</span>
+          <span class="hero-card-icon" aria-hidden="true">⊞</span>
+        </div>
+        <hr class="hero-card-rule">
+        <p class="hero-card-tagline">Building a foundation in systems, automation and cloud technologies.</p>
+        <div class="cta-block">
+          <a href="assets/docs/Nawfal-Resume.pdf" download="Nawfal-Abdul-Kadar-F-Resume.pdf" class="cta-primary">Download Résumé</a>
+          <a href="#work" class="cta-secondary" data-scroll>View Projects</a>
+        </div>
+      </div>
+
+      <!-- Bottom status bar -->
+      <div class="hero-bottom">
+        <span class="hero-bottom-role">Aspiring DevOps and Cloud Engineer</span>
+        <span class="hero-bottom-name">Nawfal Abdul Kadar F</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="wrap about-grid">
+      <div class="about-portrait reveal">
+        <img src="assets/images/about-portrait.png" alt="Portrait of Nawfal Abdul Kadar F" loading="lazy">
+      </div>
+      <div class="about-copy reveal">
+        <div class="section-head" style="margin-bottom:0;">
+          <span class="kicker">About</span>
+          <h2>Grounded in fundamentals, building toward the cloud.</h2>
+        </div>
+        <p class="lede" style="margin-top:1.25rem;">Aspiring DevOps and Cloud Engineer, currently a second-year Computer Science student with a strong foundation in Python, Linux, and version control. Builds lightweight, dependency-free command-line tools to practice automation and systems thinking.</p>
+        <p>Continuously strengthens technical skills through structured self-learning and hands-on projects, with a keen interest in cloud platforms, automation, and DevOps workflows — eager to apply and grow these skills through a hands-on internship.</p>
+        <p>My goal is to develop strong technical skills and build a career in DevOps and Cloud Engineering.</p>
+        <dl class="about-meta">
+          <div>
+            <dt>Based in</dt>
+            <dd>Chennai, Tamil Nadu</dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>Tamil, English</dd>
+          </div>
+          <div>
+            <dt>Personal interests</dt>
+            <dd>Fitness, Chess</dd>
+          </div>
+          <div>
+            <dt>Currently</dt>
+            <dd>B.E. CSE, 2025–2029</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="bg-deep divider-top">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Technical Skills</span>
+        <h2>Tools and areas of focus</h2>
+      </div>
+      <div class="skills-grid">
+        <div class="skill-group reveal">
+          <h3>Languages</h3>
+          <ul><li>Python</li></ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Systems &amp; Tools</h3>
+          <ul>
+            <li>Linux (Ubuntu)</li>
+            <li>Git &amp; GitHub</li>
+            <li>Networking Fundamentals</li>
+            <li>PuTTY / SSH</li>
+          </ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Areas of Interest</h3>
+          <ul>
+            <li>DevOps</li>
+            <li>Cloud Computing</li>
+            <li>Linux Administration</li>
+            <li>Automation</li>
+            <li>Infrastructure &amp; Networking</li>
+          </ul>
+        </div>
+        <div class="skill-group reveal">
+          <h3>Soft Skills</h3>
+          <ul>
+            <li>Problem Solving</li>
+            <li>Analytical Thinking</li>
+            <li>Teamwork</li>
+            <li>Adaptability</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Selected Work</span>
+        <h2>Projects</h2>
+      </div>
+
+      <div class="project reveal">
+        <div class="project-media">
+          <div class="project-shot">
+            <img id="hazardiqImg" src="assets/images/projects/hazardiq-01.png" alt="HazardIQ government disaster management console showing risk statistics and alert dispatcher">
+          </div>
+          <div class="project-tabs">
+            <button type="button" class="is-active" data-img="assets/images/projects/hazardiq-01.png" data-alt="HazardIQ command console with risk statistics and alert dispatcher">Command Console</button>
+            <button type="button" data-img="assets/images/projects/hazardiq-02.png" data-alt="HazardIQ multi-hazard risk map of Chennai with zone-level detail">Risk Map</button>
+          </div>
+        </div>
+        <div class="project-copy">
+          <span class="project-status">Team Project</span>
+          <h3 class="project-title">HazardIQ</h3>
+          <p class="project-desc">An AI and GIS-based disaster-risk mapping and decision-support concept focused on identifying disaster-prone areas, understanding population vulnerability, and supporting disaster preparedness and response.</p>
+          <ul class="project-list">
+            <li>Disaster-risk visualization and mapping</li>
+            <li>Population vulnerability analysis</li>
+            <li>Identification of high-risk locations</li>
+            <li>Disaster preparedness and response support</li>
+          </ul>
+          <div class="project-tags">
+            <span>AI</span><span>GIS</span><span>Disaster Risk Mapping</span><span>Decision Support</span>
+          </div>
+          <p class="project-link">Built as a collaborative team contribution — no individual technical role is claimed here. Live link not yet available.</p>
+        </div>
+      </div>
+
+
+    </div>
+  </section>
+
+  <!-- CREDENTIALS -->
+  <section id="credentials" class="bg-deep divider-top">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Certifications</span>
+        <h2>Credentials</h2>
+      </div>
+      <div class="cred-layout">
+        <div class="cred-tabs" id="credTabs" role="tablist" aria-label="Certificates"></div>
+        <div class="cred-preview">
+          <div class="cred-preview-frame">
+            <img id="credImg" src="" alt="">
+          </div>
+          <div class="cred-caption">
+            <div>
+              <h3 id="credTitle"></h3>
+              <p id="credIssuer"></p>
+            </div>
+            <p id="credMeta" style="text-align:right;"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCATION -->
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Education</span>
+        <h2>Academic background</h2>
+      </div>
+      <div class="reveal">
+        <div class="edu-row">
+          <span class="edu-year">2025–2029</span>
+          <div class="edu-main">
+            <h3>B.E. Computer Science Engineering</h3>
+            <p>J.N.N Institute of Engineering, Chennai</p>
+          </div>
+          <span class="edu-score">CGPA 8.07 / 10</span>
+        </div>
+        <div class="edu-row">
+          <span class="edu-year">2025</span>
+          <div class="edu-main">
+            <h3>Higher Secondary (Class XII)</h3>
+            <p>Raj Matriculation School</p>
+          </div>
+          <span class="edu-score">85.5%</span>
+        </div>
+        <div class="edu-row">
+          <span class="edu-year">2023</span>
+          <div class="edu-main">
+            <h3>Secondary School (Class X)</h3>
+            <p>New Crescent Matriculation School</p>
+          </div>
+          <span class="edu-score">83.8%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RESUME -->
+  <section id="resume" class="bg-deep divider-top">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="kicker">Résumé</span>
+        <h2>Take a closer look</h2>
+      </div>
+      <div class="resume-box reveal">
+        <div class="resume-preview">
+          <img src="assets/images/resume-preview.png" alt="Preview of page 1 of Nawfal Abdul Kadar F's résumé">
+        </div>
+        <div class="resume-copy">
+          <p>The complete résumé covers education, technical skills, the Codec Technologies internship, and project work in more detail than fits on this page.</p>
+          <div class="resume-actions">
+            <a href="assets/docs/Nawfal-Resume.pdf" download="Nawfal-Abdul-Kadar-F-Resume.pdf" class="btn btn-primary">Download PDF</a>
+            <a href="assets/docs/Nawfal-Resume.pdf" target="_blank" rel="noopener" class="btn btn-ghost">Open in New Tab</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="bg-ink">
+    <div class="wrap contact-grid">
+      <div class="contact-info reveal">
+        <div class="section-head" style="margin-bottom:0;">
+          <span class="kicker" style="color:var(--sage);">Contact</span>
+          <h2>Let's talk.</h2>
+          <p style="color:var(--ivory-soft); opacity:0.75;">Open to hybrid AWS DevOps internships in Chennai. Reach out directly, or send a message.</p>
+        </div>
+        <dl>
+          <div class="row">
+            <dt>Email</dt>
+            <dd><a href="mailto:nawfalabdulkadar2007@gmail.com">nawfalabdulkadar2007@gmail.com</a></dd>
+          </div>
+          <div class="row">
+            <dt>Phone</dt>
+            <dd><a href="tel:+919344410577">+91 9344410577</a></dd>
+          </div>
+          <div class="row">
+            <dt>LinkedIn</dt>
+            <dd><a href="https://linkedin.com/in/nawfal26" target="_blank" rel="noopener">linkedin.com/in/nawfal26</a></dd>
+          </div>
+          <div class="row">
+            <dt>GitHub</dt>
+            <dd><a href="https://github.com/nawfalabdulkadar2007-cloud" target="_blank" rel="noopener">github.com/nawfalabdulkadar2007-cloud</a></dd>
+          </div>
+        </dl>
+      </div>
+      <form class="contact-form reveal" id="contactForm" novalidate>
+        <div class="field">
+          <label for="cfName">Name</label>
+          <input type="text" id="cfName" name="name" placeholder="Your name" required>
+          <span class="field-error" id="errName"></span>
+        </div>
+        <div class="field">
+          <label for="cfEmail">Email</label>
+          <input type="email" id="cfEmail" name="email" placeholder="you@example.com" required>
+          <span class="field-error" id="errEmail"></span>
+        </div>
+        <div class="field">
+          <label for="cfMessage">Message</label>
+          <textarea id="cfMessage" name="message" placeholder="What would you like to discuss?" required></textarea>
+          <span class="field-error" id="errMessage"></span>
+        </div>
+        <button type="submit" class="btn btn-primary">Open in Email App</button>
+        <p class="form-status" id="formStatus" role="status"></p>
+        <p class="form-note">This form has no backend — submitting opens a pre-filled message in your email app instead of sending automatically.</p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div>
+        <div class="footer-mark">Nawfal Abdul Kadar F</div>
+        <p class="footer-tag">Aspiring DevOps &amp; Cloud Engineer, based in Chennai, Tamil Nadu.</p>
+      </div>
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h4>Site</h4>
+          <a href="#about" data-scroll>About</a>
+          <a href="#work" data-scroll>Work</a>
+          <a href="#credentials" data-scroll>Credentials</a>
+          <a href="#contact" data-scroll>Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Elsewhere</h4>
+          <a href="https://linkedin.com/in/nawfal26" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://github.com/nawfalabdulkadar2007-cloud" target="_blank" rel="noopener">GitHub</a>
+          <a href="mailto:nawfalabdulkadar2007@gmail.com">Email</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> Nawfal Abdul Kadar F</span>
+      <a href="#top" class="back-top" data-scroll>Back to top ↑</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  /* ---------- NAV scroll state ---------- */
+  var nav = document.getElementById('siteNav');
+  function onScroll(){
+    if(window.scrollY > 10){ nav.classList.add('is-scrolled'); }
+    else{ nav.classList.remove('is-scrolled'); }
+  }
+  document.addEventListener('scroll', onScroll, { passive:true });
+  onScroll();
+
+  /* ---------- Mobile nav toggle ---------- */
+  var toggle = document.getElementById('navToggle');
+  var mobile = document.getElementById('navMobile');
+  function closeMobile(){
+    mobile.classList.remove('is-open');
+    toggle.setAttribute('aria-expanded','false');
+    document.body.style.overflow = '';
+  }
+  function openMobile(){
+    mobile.classList.add('is-open');
+    toggle.setAttribute('aria-expanded','true');
+    document.body.style.overflow = 'hidden';
+  }
+  toggle.addEventListener('click', function(){
+    var isOpen = mobile.classList.contains('is-open');
+    if(isOpen){ closeMobile(); } else { openMobile(); }
+  });
+  mobile.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', closeMobile);
+  });
+
+  /* ---------- Smooth scroll with nav offset ---------- */
+  var navH = document.querySelector('.site-nav').offsetHeight;
+  document.querySelectorAll('[data-scroll]').forEach(function(link){
+    link.addEventListener('click', function(e){
+      var hash = this.getAttribute('href');
+      if(!hash || hash.charAt(0) !== '#') return;
+      var target = hash === '#top' ? document.body : document.querySelector(hash);
+      if(!target) return;
+      e.preventDefault();
+      var top = (hash === '#top') ? 0 : target.getBoundingClientRect().top + window.pageYOffset - navH + 1;
+      window.scrollTo({ top:top, behavior:'smooth' });
+      history.pushState(null, '', hash);
+    });
+  });
+
+  /* ---------- Active nav link on scroll ---------- */
+  var navAnchors = document.querySelectorAll('.nav-links a[data-scroll]');
+  var sections = Array.prototype.map.call(navAnchors, function(a){
+    return document.querySelector(a.getAttribute('href'));
+  }).filter(Boolean);
+  function updateActive(){
+    var pos = window.scrollY + navH + 40;
+    var current = null;
+    sections.forEach(function(sec){
+      if(sec.offsetTop <= pos) current = sec;
+    });
+    navAnchors.forEach(function(a){
+      a.classList.toggle('is-active', current && a.getAttribute('href') === '#' + current.id);
+    });
+  }
+  document.addEventListener('scroll', updateActive, { passive:true });
+  updateActive();
+
+  /* ---------- Scroll reveal ---------- */
+  var revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add('is-visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold:0.15 });
+    revealEls.forEach(function(el){ io.observe(el); });
+  } else {
+    revealEls.forEach(function(el){ el.classList.add('is-visible'); });
+  }
+
+  /* ---------- Project screenshot tabs ---------- */
+  var hazardiqImg = document.getElementById('hazardiqImg');
+  document.querySelectorAll('.project-tabs button').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      document.querySelectorAll('.project-tabs button').forEach(function(b){ b.classList.remove('is-active'); });
+      this.classList.add('is-active');
+      hazardiqImg.src = this.getAttribute('data-img');
+      hazardiqImg.alt = this.getAttribute('data-alt');
+    });
+  });
+
+  /* ---------- Certificates data + tabs ---------- */
+  var certs = [
+    { id:1, file:'assets/certificates/codec-technologies.png', title:'Cloud Computing Internship', issuer:'Codec Technologies Pvt. Ltd.', meta:'AICTE & ICAC approved · 11 Aug – 11 Sep 2026', group:'Internship' },
+    { id:2, file:'assets/certificates/infosys-linux-beginners.png', title:'Linux for Beginners', issuer:'Infosys Springboard', meta:'Issued 11 June 2026', group:'Course Completion' },
+    { id:3, file:'assets/certificates/nptel-joy-of-computing.png', title:'The Joy of Computing using Python', issuer:'NPTEL', meta:'Jul – Oct 2026 · Score 73% · 4 credits', group:'Course Completion' },
+    { id:4, file:'assets/certificates/simplilearn-python-beginners.png', title:'Python for Beginners', issuer:'Simplilearn', meta:'12 May 2026', group:'Course Completion' },
+    { id:5, file:'assets/certificates/udemy-python-dsa.png', title:'Complete Guide to Python Data Structures & Algorithms', issuer:'Udemy · Logic Labs', meta:'10 June 2026 · 5 hours', group:'Course Completion' },
+    { id:6, file:'assets/certificates/adobe-university-hackathon.png', title:'Adobe University Hackathon 2026', issuer:'Adobe', meta:'Certificate of Participation', group:'Competition' },
+    { id:7, file:'assets/certificates/ibm-z-datathon.png', title:'IBM Z Datathon 2026', issuer:'IBM Z and LinuxONE Community', meta:'Global Datathon · 17 October 2026', group:'Competition' }
+  ];
+
+  var tabsWrap = document.getElementById('credTabs');
+  var credImg = document.getElementById('credImg');
+  var credTitle = document.getElementById('credTitle');
+  var credIssuer = document.getElementById('credIssuer');
+  var credMeta = document.getElementById('credMeta');
+
+  var lastGroup = null;
+  certs.forEach(function(cert, idx){
+    if(cert.group !== lastGroup){
+      var label = document.createElement('p');
+      label.className = 'cred-group-label';
+      label.textContent = cert.group;
+      tabsWrap.appendChild(label);
+      lastGroup = cert.group;
+    }
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'cred-tab' + (idx === 0 ? ' is-active' : '');
+    btn.setAttribute('role','tab');
+    btn.setAttribute('aria-selected', idx === 0 ? 'true' : 'false');
+    btn.innerHTML = '<span class="num">0' + cert.id + '</span><span><span class="title-text">' + cert.title + '</span><span class="meta">' + cert.issuer + '</span></span>';
+    btn.addEventListener('click', function(){ selectCert(cert, btn); });
+    tabsWrap.appendChild(btn);
+  });
+
+  function selectCert(cert, btn){
+    document.querySelectorAll('.cred-tab').forEach(function(b){
+      b.classList.remove('is-active');
+      b.setAttribute('aria-selected','false');
+    });
+    btn.classList.add('is-active');
+    btn.setAttribute('aria-selected','true');
+    credImg.src = cert.file;
+    credImg.alt = cert.title + ' certificate issued by ' + cert.issuer;
+    credTitle.textContent = cert.title;
+    credIssuer.textContent = cert.issuer;
+    credMeta.textContent = cert.meta;
+  }
+  selectCert(certs[0], tabsWrap.querySelector('.cred-tab'));
+
+  /* ---------- Contact form: validate, then open mail client ---------- */
+  var form = document.getElementById('contactForm');
+  var status = document.getElementById('formStatus');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = document.getElementById('cfName');
+    var email = document.getElementById('cfEmail');
+    var message = document.getElementById('cfMessage');
+    var errName = document.getElementById('errName');
+    var errEmail = document.getElementById('errEmail');
+    var errMessage = document.getElementById('errMessage');
+    errName.textContent = ''; errEmail.textContent = ''; errMessage.textContent = '';
+    status.textContent = '';
+
+    var valid = true;
+    if(!name.value.trim()){ errName.textContent = 'Please enter your name.'; valid = false; }
+    var emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if(!email.value.trim() || !emailPattern.test(email.value.trim())){ errEmail.textContent = 'Please enter a valid email address.'; valid = false; }
+    if(!message.value.trim()){ errMessage.textContent = 'Please add a short message.'; valid = false; }
+
+    if(!valid){ status.textContent = ''; return; }
+
+    var subject = encodeURIComponent('Portfolio enquiry from ' + name.value.trim());
+    var body = encodeURIComponent(message.value.trim() + '\n\n— ' + name.value.trim() + ' (' + email.value.trim() + ')');
+    window.location.href = 'mailto:nawfalabdulkadar2007@gmail.com?subject=' + subject + '&body=' + body;
+    status.textContent = 'Opening your email app with this message pre-filled…';
+  });
+
+})();
+</script>
+</body>
+</html>
