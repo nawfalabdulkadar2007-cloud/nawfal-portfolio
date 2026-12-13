@@ -5134,27 +5134,19 @@ transform-origin: center bottom;
   <!-- ============ PHASE 1: SUPABASE PUBLIC HYDRATION (WITH STATIC FALLBACK) ============ -->
   <script type="module">
     (async function () {
-      const SUPABASE_URL = 'https://ntlypitvlmlctofvwsye.supabase.co';
-      const SUPABASE_KEY = 'sb_publishable_XK327isvjGBMSKNnfTNCCg_XtLkEAlj';
-
-      let createClient;
+      let createPortfolioClient, resolveBucketUrlFn;
       try {
-        ({ createClient } = await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'));
+        ({ createPortfolioClient, resolveBucketUrl: resolveBucketUrlFn } = await import('./supabase-client.js'));
       } catch (err) {
         console.warn('Supabase client load skipped (using static fallback):', err);
         window.__SUPABASE_STATUS__ = { connected: false, reason: 'import_failed' };
         return;
       }
 
-      const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
-        auth: { persistSession: false, autoRefreshToken: false }
-      });
+      const supabase = createPortfolioClient({ persistSession: false });
 
       function resolveBucketUrl(bucket, val, fallback) {
-        if (!val) return fallback || '';
-        if (/^https?:\/\//i.test(val) || val.startsWith('assets/')) return val;
-        const { data } = supabase.storage.from(bucket).getPublicUrl(val);
-        return (data && data.publicUrl) ? data.publicUrl : (fallback || '');
+        return resolveBucketUrlFn(supabase, bucket, val, fallback);
       }
 
       function isPublished(row) {
@@ -5195,10 +5187,16 @@ transform-origin: center bottom;
         git: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"/><circle cx="6" cy="18" r="2.2"/><circle cx="18" cy="10" r="2.2"/><path d="M6 8.2v7.6M8.2 6h4.6a3 3 0 0 1 3 3v.8"/></svg>',
         ssh: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 10l2.5 2L7 14"/><path d="M12 14h5"/><circle cx="18" cy="8" r="0.8" fill="currentColor"/></svg>',
         github: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>',
+        cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18a4 4 0 0 1-.5-7.97A5.5 5.5 0 0 1 17.3 9a3.5 3.5 0 0 1 .7 6.93H7z"/></svg>',
+        docker: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13h14c-.4 3.5-2.8 6-7 6s-6.7-2.5-7-6z"/><path d="M6 10h3v3H6zM10 10h3v3h-3zM10 7h3v3h-3zM14 10h3v3h-3z"/></svg>',
+        database: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>',
+        code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>',
         fallback: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>'
       };
 
-      function getSkillIcon(name) {
+      function getSkillIcon(iconKey, name) {
+        const k = (iconKey || '').toLowerCase().trim();
+        if (k && SKILL_ICONS[k]) return SKILL_ICONS[k];
         const n = (name || '').toLowerCase();
         if (n.includes('python')) return SKILL_ICONS.python;
         if (n.includes('linux') || n.includes('ubuntu')) return SKILL_ICONS.linux;
@@ -5206,6 +5204,9 @@ transform-origin: center bottom;
         if (n.includes('github')) return SKILL_ICONS.github;
         if (n.includes('git')) return SKILL_ICONS.git;
         if (n.includes('putty') || n.includes('ssh')) return SKILL_ICONS.ssh;
+        if (n.includes('docker')) return SKILL_ICONS.docker;
+        if (n.includes('cloud') || n.includes('aws')) return SKILL_ICONS.cloud;
+        if (n.includes('sql') || n.includes('postgres') || n.includes('db')) return SKILL_ICONS.database;
         return SKILL_ICONS.fallback;
       }
 
@@ -5224,7 +5225,7 @@ transform-origin: center bottom;
       /* ---------- 1. Hydrate Hero ---------- */
       if (heroRows && heroRows.length) {
         const h = heroRows[0];
-        const heroName = h.display_name || h.name;
+        const heroName = h.display_name || h.full_name || h.name;
         if (heroName) {
           const row = document.getElementById('heroNameRow');
           if (row) {
@@ -5238,47 +5239,52 @@ transform-origin: center bottom;
           }
         }
         const roleEl = document.querySelector('.hero-bottom-role');
-        if (roleEl && (h.role || h.headline)) roleEl.textContent = h.role || h.headline;
+        if (roleEl && (h.role || h.professional_role || h.headline)) roleEl.textContent = h.role || h.professional_role || h.headline;
         const bottomNameEl = document.querySelector('.hero-bottom-name');
-        if (bottomNameEl && (h.bottom_name || h.full_name)) bottomNameEl.textContent = h.bottom_name || h.full_name;
+        if (bottomNameEl && (h.bottom_name || h.full_name || h.display_name || h.name)) bottomNameEl.textContent = h.bottom_name || h.full_name || h.display_name || h.name;
         const tagEl = document.querySelector('.hero-card-tagline');
         if (tagEl && (h.tagline || h.card_tagline)) tagEl.textContent = h.tagline || h.card_tagline;
 
-        const portraitSrc = resolveBucketUrl('hero-assets', h.portrait_url || h.photo_url || h.image_url, '');
+        const portraitSrc = resolveBucketUrl('hero-assets', h.profile_image_path || h.portrait_path || h.portrait_url || h.photo_url || h.image_url, '');
         if (portraitSrc) {
           const pImg = document.querySelector('#heroPortrait img');
           if (pImg) pImg.src = portraitSrc;
         }
-        const resumeSrc = resolveBucketUrl('resume-files', h.resume_url || h.resume_pdf_url || h.cv_url, '');
+        const resumeSrc = resolveBucketUrl('resume-files', h.resume_pdf_path || h.resume_path || h.resume_url || h.resume_pdf_url || h.cv_url, '');
         if (resumeSrc) {
           document.querySelectorAll('.cta-primary, .nav-mobile-cta').forEach(function (a) { a.href = resumeSrc; });
         }
       }
 
-      /* ---------- 2. Hydrate About Me ---------- */
+      /* ---------- 2. Hydrate About Me (`about_content`) ---------- */
       if (aboutRows && aboutRows.length) {
         const first = aboutRows[0];
-        const titleEl = document.querySelector('#about .about-display');
         const subEl = document.querySelector('#about .about-subtitle');
         const proseEl = document.querySelector('#about .about-prose');
-        if (titleEl && (first.heading || first.title)) titleEl.textContent = first.heading || first.title;
-        if (subEl && (first.subtitle || first.headline)) subEl.textContent = first.subtitle || first.headline;
+        if (subEl && (first.title || first.subtitle || first.heading)) {
+          subEl.textContent = first.title || first.subtitle || first.heading;
+        }
         if (proseEl) {
-          const paras = aboutRows.length > 1
-            ? aboutRows.map(function (r) { return r.content || r.body || r.description || ''; }).filter(Boolean)
-            : String(first.content || first.body || first.description || '').split(/\n\s*\n/).filter(Boolean);
-          if (paras.length) {
-            proseEl.innerHTML = '';
+          proseEl.innerHTML = '';
+          aboutRows.forEach(function (row, idx) {
+            if (idx > 0 && row.title) {
+              const h = document.createElement('p');
+              h.style.fontWeight = '600';
+              h.style.color = 'var(--olive)';
+              h.textContent = row.title;
+              proseEl.appendChild(h);
+            }
+            const paras = String(row.content || row.body || row.description || '').split(/\n\s*\n/).filter(Boolean);
             paras.forEach(function (txt) {
               const p = document.createElement('p');
               p.textContent = txt.trim();
               proseEl.appendChild(p);
             });
-          }
+          });
         }
       }
 
-      /* ---------- 3. Hydrate Technical Stack ---------- */
+      /* ---------- 3. Hydrate Technical Stack (`skills`) ---------- */
       if (skillRows && skillRows.length) {
         const grid = document.querySelector('#skills .stack-grid');
         if (grid) {
@@ -5289,14 +5295,14 @@ transform-origin: center bottom;
             const card = document.createElement('div');
             card.className = 'stack-card reveal is-visible';
             card.innerHTML = '<div class="stack-icon-box" aria-hidden="true"></div><span class="stack-label"></span>';
-            card.querySelector('.stack-icon-box').innerHTML = getSkillIcon(label);
+            card.querySelector('.stack-icon-box').innerHTML = getSkillIcon(s.icon_key, label);
             card.querySelector('.stack-label').textContent = label;
             grid.appendChild(card);
           });
         }
       }
 
-      /* ---------- 4. Hydrate Projects (1 or Multiple Screenshots) ---------- */
+      /* ---------- 4. Hydrate Projects (`projects` + `project_images`) ---------- */
       if (projectRows && projectRows.length) {
         const wrap = document.querySelector('#work .wrap');
         const head = wrap ? wrap.querySelector('.section-head') : null;
@@ -5305,51 +5311,44 @@ transform-origin: center bottom;
           projectRows.forEach(function (proj) {
             const imgs = (projectImgRows || [])
               .filter(function (im) { return im.project_id === proj.id; })
-              .map(function (im) {
+              .map(function (im, idx) {
                 return {
-                  url: resolveBucketUrl('project-images', im.image_url || im.url || im.path, ''),
-                  label: im.label || im.caption || im.title || 'Screenshot',
+                  url: resolveBucketUrl('project-images', im.image_path || im.image_url || im.url || im.path, ''),
+                  label: im.alt_text || im.label || im.caption || ('View ' + (idx + 1)),
                   alt: im.alt_text || im.alt || (proj.title + ' screenshot')
                 };
               })
               .filter(function (im) { return !!im.url; });
 
-            if (!imgs.length && (proj.image_url || proj.screenshot_url)) {
-              imgs.push({
-                url: resolveBucketUrl('project-images', proj.image_url || proj.screenshot_url, ''),
-                label: 'Preview',
-                alt: proj.title + ' screenshot'
-              });
-            }
-
             const projEl = document.createElement('div');
             projEl.className = 'project reveal is-visible';
 
-            const media = document.createElement('div');
-            media.className = 'project-media';
-            const shot = document.createElement('div');
-            shot.className = 'project-shot';
             if (imgs.length) {
+              const media = document.createElement('div');
+              media.className = 'project-media';
+              const shot = document.createElement('div');
+              shot.className = 'project-shot';
               const imgTag = document.createElement('img');
               imgTag.src = imgs[0].url;
               imgTag.alt = imgs[0].alt;
               shot.appendChild(imgTag);
-            }
-            media.appendChild(shot);
+              media.appendChild(shot);
 
-            if (imgs.length > 1) {
-              const tabs = document.createElement('div');
-              tabs.className = 'project-tabs';
-              imgs.forEach(function (im, idx) {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                if (idx === 0) btn.className = 'is-active';
-                btn.setAttribute('data-img', im.url);
-                btn.setAttribute('data-alt', im.alt);
-                btn.textContent = im.label;
-                tabs.appendChild(btn);
-              });
-              media.appendChild(tabs);
+              if (imgs.length > 1) {
+                const tabs = document.createElement('div');
+                tabs.className = 'project-tabs';
+                imgs.forEach(function (im, idx) {
+                  const btn = document.createElement('button');
+                  btn.type = 'button';
+                  if (idx === 0) btn.className = 'is-active';
+                  btn.setAttribute('data-img', im.url);
+                  btn.setAttribute('data-alt', im.alt);
+                  btn.textContent = im.label;
+                  tabs.appendChild(btn);
+                });
+                media.appendChild(tabs);
+              }
+              projEl.appendChild(media);
             }
 
             const copy = document.createElement('div');
@@ -5372,23 +5371,13 @@ transform-origin: center bottom;
               copy.appendChild(desc);
             }
 
-            const highlights = Array.isArray(proj.highlights) ? proj.highlights : (Array.isArray(proj.features) ? proj.features : []);
-            if (highlights.length) {
-              const ul = document.createElement('ul');
-              ul.className = 'project-list';
-              highlights.forEach(function (item) {
-                const li = document.createElement('li');
-                li.textContent = item;
-                ul.appendChild(li);
-              });
-              copy.appendChild(ul);
-            }
-
-            const tags = Array.isArray(proj.tags) ? proj.tags : (typeof proj.tags === 'string' ? proj.tags.split(',').map(function (t) { return t.trim(); }).filter(Boolean) : []);
-            if (tags.length) {
+            const techList = Array.isArray(proj.technologies) ? proj.technologies : [];
+            const tagList = Array.isArray(proj.tags) ? proj.tags : (typeof proj.tags === 'string' ? proj.tags.split(',').map(function (t) { return t.trim(); }).filter(Boolean) : []);
+            const combinedTags = techList.concat(tagList).filter(function (v, i, arr) { return v && arr.indexOf(v) === i; });
+            if (combinedTags.length) {
               const tagWrap = document.createElement('div');
               tagWrap.className = 'project-tags';
-              tags.forEach(function (t) {
+              combinedTags.forEach(function (t) {
                 const sp = document.createElement('span');
                 sp.textContent = t;
                 tagWrap.appendChild(sp);
@@ -5396,36 +5385,46 @@ transform-origin: center bottom;
               copy.appendChild(tagWrap);
             }
 
-            if (proj.live_url || proj.repo_url) {
-              const link = document.createElement('a');
-              link.className = 'project-link';
-              link.href = proj.live_url || proj.repo_url;
-              link.target = '_blank';
-              link.rel = 'noopener';
-              link.textContent = proj.live_url ? 'View Live Project ↗' : 'View Repository ↗';
-              copy.appendChild(link);
-            } else if (proj.note) {
-              const note = document.createElement('p');
-              note.className = 'project-link';
-              note.textContent = proj.note;
-              copy.appendChild(note);
+            if (proj.live_url || proj.github_url || proj.repo_url) {
+              const linksRow = document.createElement('div');
+              linksRow.style.display = 'flex';
+              linksRow.style.flexWrap = 'wrap';
+              linksRow.style.gap = '1rem';
+              if (proj.live_url) {
+                const liveA = document.createElement('a');
+                liveA.className = 'project-link';
+                liveA.href = proj.live_url;
+                liveA.target = '_blank';
+                liveA.rel = 'noopener';
+                liveA.textContent = 'View Live Project ↗';
+                linksRow.appendChild(liveA);
+              }
+              if (proj.github_url || proj.repo_url) {
+                const ghA = document.createElement('a');
+                ghA.className = 'project-link';
+                ghA.href = proj.github_url || proj.repo_url;
+                ghA.target = '_blank';
+                ghA.rel = 'noopener';
+                ghA.textContent = 'GitHub Repository ↗';
+                linksRow.appendChild(ghA);
+              }
+              copy.appendChild(linksRow);
             }
 
-            if (imgs.length) projEl.appendChild(media);
             projEl.appendChild(copy);
             wrap.appendChild(projEl);
           });
         }
       }
 
-      /* ---------- 5. Hydrate Certificates (Mapped onto 3D Visual Templates) ---------- */
+      /* ---------- 5. Hydrate Certificates (`certificates` -> 3D Container Depot) ---------- */
       if (certRows && certRows.length && window.__DEPOT_BRIDGE__) {
         const templates = window.__DEPOT_BRIDGE__.certs;
         const mappedCerts = certRows.map(function (c, idx) {
           const tpl = templates[idx % templates.length];
           const rawTitle = c.title || tpl.title;
           const words = rawTitle.toUpperCase().split(/\s+/).slice(0, 2);
-          const fileUrl = resolveBucketUrl('certificate-pdfs', c.pdf_url || c.file_url || c.certificate_url, tpl.file);
+          const fileUrl = resolveBucketUrl('certificate-pdfs', c.pdf_path || c.pdf_url || c.file_url || c.certificate_url, tpl.file);
           const previewUrl = resolveBucketUrl('certificate-pdfs', c.preview_url || c.image_url || c.thumbnail_url, '');
           return {
             id: String(c.slug || c.id || tpl.id),
@@ -5442,32 +5441,58 @@ transform-origin: center bottom;
             preview: previewUrl,
             title: rawTitle,
             issuer: c.issuer || c.organization || tpl.issuer,
-            meta: c.meta || c.issued_date || c.date_label || '',
-            group: c.group || c.category || tpl.group,
+            meta: c.issue_date || c.meta || c.issued_date || '',
+            group: c.group || c.category || 'Certificate',
             _has3D: idx < 7
           };
         });
         window.__DEPOT_BRIDGE__.updateCerts(mappedCerts);
       }
 
-      /* ---------- 6. Hydrate Academic Journey (Mapped onto 3D Split-Flap Board) ---------- */
+      /* ---------- 6. Hydrate Academic Journey (`education` + `academic_semesters`) ---------- */
       if (eduRows && eduRows.length && window.__FLIPBOARD_BRIDGE__ && typeof window.__FLIPBOARD_BRIDGE__.updateStages === 'function') {
         const toBoardLine = function (str) {
           return String(str || '').toUpperCase().replace(/[^A-Z0-9.%\/\-:&*+() ]/g, ' ').padEnd(24, ' ').slice(0, 24);
         };
+        const STAGE_LABELS = {
+          schooling: 'Schooling',
+          higher_secondary: 'Higher Secondary',
+          engineering: 'Engineering'
+        };
         const mappedStages = eduRows.map(function (e, idx) {
           const num = String(idx + 1).padStart(2, '0');
-          const stageName = (e.stage_name || e.title || e.level || ('STAGE ' + num)).toUpperCase();
-          const inst = e.institution || e.school || '';
-          const deg = e.degree || e.subtitle || '';
-          const yr = e.duration || e.year || '';
-          const sc = e.score || e.cgpa || '';
-          const isEng = !!(e.is_engineering || /engineer|b\.?e\.?|b\.?tech/i.test(stageName + ' ' + deg));
+          const stageKey = e.stage || '';
+          const label = STAGE_LABELS[stageKey] || e.stage_name || e.title || ('Stage ' + num);
+          const stageName = label.toUpperCase();
+          const inst = e.institution || '';
+          const deg = e.qualification || e.degree || '';
+          const yr = (e.start_year && e.end_year && String(e.start_year) !== String(e.end_year))
+            ? (e.start_year + '–' + e.end_year)
+            : String(e.end_year || e.start_year || e.year || '');
+          const sc = e.score_value
+            ? (e.score_type === '%' ? (e.score_value + '%') : [e.score_type, e.score_value].filter(Boolean).join(' '))
+            : (e.score || '');
+          const isEng = stageKey === 'engineering' || /engineer|b\.?e\.?|b\.?tech/i.test(stageName + ' ' + deg);
+
+          let stageSems = [];
+          if (isEng && Array.isArray(semRows)) {
+            stageSems = semRows.filter(function (s) { return !s.education_id || s.education_id === e.id; })
+              .map(function (s) {
+                return {
+                  semester_number: s.semester_number,
+                  label: s.semester_label || ('Semester ' + String(s.semester_number || '').padStart(2, '0')),
+                  gpa: s.cgpa,
+                  status: s.status,
+                  is_current: String(s.status || '').toLowerCase() === 'current'
+                };
+              });
+          }
+
           return {
             id: String(e.id || idx),
             num: num,
-            label: e.stage_name || e.title || ('Stage ' + num),
-            kicker: 'Stage ' + num + ' · ' + (e.stage_name || e.title || ''),
+            label: label,
+            kicker: 'Stage ' + num + ' · ' + label,
             boardTitle: stageName,
             institution: inst,
             subtitle: [deg, yr].filter(Boolean).join(' · '),
@@ -5475,16 +5500,18 @@ transform-origin: center bottom;
             score: sc,
             metaItems: [yr, sc].filter(Boolean),
             isEngineering: isEng,
+            _sems: stageSems,
             rows: [
               toBoardLine(num + '  ' + stageName),
               toBoardLine(inst.slice(0, 24)),
               toBoardLine(deg ? deg.slice(0, 24) : inst.slice(24, 48)),
-              toBoardLine((yr + '   ' + sc).trim()),
+              toBoardLine((yr.replace('–', '-') + '   ' + sc).trim()),
               toBoardLine(isEng ? 'SEMESTER PROGRESS BELOW' : 'COMPLETED')
             ]
           };
         });
-        window.__FLIPBOARD_BRIDGE__.updateStages(mappedStages, semRows || []);
+        const engStage = mappedStages.find(function (s) { return s.isEngineering; });
+        window.__FLIPBOARD_BRIDGE__.updateStages(mappedStages, engStage ? engStage._sems : []);
       }
 
       window.__SUPABASE_STATUS__ = {

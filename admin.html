@@ -1,0 +1,1710 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin Dashboard — Nawfal Abdul Kadar F</title>
+  <link rel="icon" href="data:,">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ivory: #EAE6DC;
+      --ivory-soft: #F2EFE7;
+      --ivory-deep: #DCD6C6;
+      --sage: #A8B5A0;
+      --sage-deep: #7C8C73;
+      --olive: #343D35;
+      --ink: #1D221E;
+      --paper: #FAF9F4;
+      --line: rgba(29, 34, 30, 0.14);
+      --line-soft: rgba(29, 34, 30, 0.08);
+      --ease: cubic-bezier(.22, .61, .36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100svh;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Fraunces', serif;
+      font-weight: 500;
+      margin: 0;
+      color: var(--olive);
+      letter-spacing: -0.01em;
+    }
+    p { margin: 0; }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; cursor: pointer; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--olive); outline-offset: 2px; }
+
+    /* ============ AUTH GATE ============ */
+    .auth-gate {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+    }
+
+    .auth-card {
+      width: min(100%, 420px);
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: clamp(1.75rem, 4vw, 2.5rem);
+      box-shadow: 0 18px 42px rgba(29, 34, 30, 0.08);
+    }
+
+    .auth-kicker {
+      display: block;
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .auth-card h1 {
+      font-size: clamp(1.65rem, 3vw, 2rem);
+      line-height: 1.15;
+    }
+
+    .auth-sub {
+      margin-top: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--ink);
+      opacity: 0.72;
+    }
+
+    .auth-form {
+      margin-top: 1.65rem;
+    }
+
+    .field {
+      margin-bottom: 1.15rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--olive);
+      margin-bottom: 0.4rem;
+    }
+
+    .field input {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.65rem 0.8rem;
+      background: var(--ivory-soft);
+      border: 1px solid var(--line);
+      border-radius: 1px;
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: 1rem;
+      transition: border-color .2s var(--ease), background .2s var(--ease);
+    }
+
+    .field input:focus {
+      outline: none;
+      border-color: var(--olive);
+      background: #fff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-height: 44px;
+      padding: 0.7rem 1.35rem;
+      border: 1px solid transparent;
+      border-radius: 1px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: background .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--olive);
+      color: var(--ivory-soft);
+      border-color: var(--olive);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--olive);
+      border-color: var(--line);
+    }
+
+    .btn-ghost:hover {
+      background: var(--olive);
+      color: var(--ivory-soft);
+      border-color: var(--olive);
+    }
+
+    .auth-status {
+      margin-top: 1rem;
+      min-height: 1.25em;
+      font-size: 0.84rem;
+      color: var(--olive);
+    }
+
+    .auth-status.is-error {
+      color: #8b3a2b;
+      font-weight: 500;
+    }
+
+    .auth-foot {
+      margin-top: 1.5rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--line-soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+    }
+
+    .auth-foot a {
+      color: var(--sage-deep);
+      font-weight: 600;
+    }
+
+    .auth-foot a:hover {
+      color: var(--olive);
+      text-decoration: underline;
+    }
+
+    /* ============ PROTECTED DASHBOARD SHELL ============ */
+    .admin-shell {
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .admin-topbar {
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+      padding: 0.85rem clamp(1rem, 4vw, 2.5rem);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem 1.25rem;
+    }
+
+    .admin-brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .admin-mark {
+      font-family: 'Fraunces', serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--olive);
+    }
+
+    .admin-badge {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      background: var(--sage);
+      color: var(--ink);
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .admin-user {
+      font-size: 0.8rem;
+      color: var(--olive);
+      opacity: 0.8;
+      margin-right: 0.25rem;
+    }
+
+    .admin-body {
+      flex: 1;
+      width: 100%;
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 4vw, 2.5rem);
+      display: grid;
+      grid-template-columns: 260px minmax(0, 1fr);
+      gap: clamp(1.5rem, 3.5vw, 2.5rem);
+      align-items: start;
+    }
+
+    .admin-nav {
+      border: 1px solid var(--line);
+      background: var(--paper);
+    }
+
+    .admin-nav-head {
+      padding: 0.85rem 1rem;
+      border-bottom: 1px solid var(--line);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+    }
+
+    .admin-nav-btn {
+      width: 100%;
+      min-height: 46px;
+      padding: 0.75rem 1rem;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-align: left;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: background .2s var(--ease), color .2s var(--ease);
+    }
+
+    .admin-nav-btn:last-child { border-bottom: none; }
+
+    .admin-nav-btn:hover {
+      background: var(--ivory-soft);
+    }
+
+    .admin-nav-btn.is-active {
+      background: var(--olive);
+      color: var(--ivory-soft);
+    }
+
+    .admin-nav-num {
+      font-family: 'Fraunces', serif;
+      font-size: 0.9rem;
+      color: var(--sage-deep);
+      flex-shrink: 0;
+    }
+
+    .admin-nav-btn.is-active .admin-nav-num {
+      color: var(--sage);
+    }
+
+    .admin-panel {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      padding: clamp(1.5rem, 3.5vw, 2.25rem);
+    }
+
+    .panel-kicker {
+      display: block;
+      font-size: 0.74rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+    }
+
+    .admin-panel h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      line-height: 1.15;
+    }
+
+    .panel-desc {
+      margin-top: 0.75rem;
+      color: var(--ink);
+      opacity: 0.8;
+      max-width: 60ch;
+    }
+
+    .panel-meta {
+      margin-top: 1.5rem;
+      padding: 1rem 1.15rem;
+      background: var(--ivory-soft);
+      border: 1px solid var(--line);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .panel-meta dt {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--sage-deep);
+      font-weight: 700;
+    }
+
+    .panel-meta dd {
+      margin: 0.25rem 0 0;
+      font-size: 0.9rem;
+      color: var(--olive);
+      font-weight: 500;
+    }
+
+    .rls-note {
+      margin-top: 1.35rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid var(--line-soft);
+      font-size: 0.84rem;
+      color: var(--ink);
+      opacity: 0.72;
+    }
+
+    /* ============ HERO EDITOR ============ */
+    .editor-form {
+      margin-top: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.15rem;
+    }
+
+    .editor-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem 1.25rem;
+    }
+
+    .editor-form textarea {
+      width: 100%;
+      min-height: 92px;
+      padding: 0.65rem 0.8rem;
+      background: var(--ivory-soft);
+      border: 1px solid var(--line);
+      border-radius: 1px;
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.96rem;
+      resize: vertical;
+      transition: border-color .2s var(--ease), background .2s var(--ease);
+    }
+
+    .editor-form textarea:focus {
+      outline: none;
+      border-color: var(--olive);
+      background: #fff;
+    }
+
+    .upload-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem 1.25rem;
+    }
+
+    .upload-box {
+      border: 1px solid var(--line);
+      background: var(--ivory-soft);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .upload-box-label {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--olive);
+    }
+
+    .upload-preview-frame {
+      width: 100%;
+      height: 170px;
+      background: var(--ivory);
+      border: 1px solid var(--line-soft);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .upload-preview-frame img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .upload-meta {
+      font-size: 0.78rem;
+      color: var(--ink);
+      opacity: 0.75;
+      word-break: break-word;
+    }
+
+    .upload-input {
+      width: 100%;
+      font-size: 0.82rem;
+      color: var(--olive);
+    }
+
+    .resume-link-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--sage-deep);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .resume-link-inline:hover {
+      color: var(--olive);
+    }
+
+    .publish-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.85rem 1rem;
+      background: var(--ivory-soft);
+      border: 1px solid var(--line);
+    }
+
+    .publish-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--olive);
+    }
+
+    .publish-toggle input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--olive);
+      cursor: pointer;
+    }
+
+    .publish-pill {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.6rem;
+      background: var(--sage);
+      color: var(--ink);
+    }
+
+    .publish-pill.is-draft {
+      background: var(--ivory-deep);
+      color: var(--olive);
+    }
+
+    .editor-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.9rem;
+    }
+
+    .editor-actions .btn-primary {
+      width: auto;
+      min-width: 170px;
+    }
+
+    .editor-status {
+      font-size: 0.85rem;
+      color: var(--olive);
+      font-weight: 500;
+      min-height: 1.25em;
+    }
+
+    .editor-status.is-error {
+      color: #8b3a2b;
+    }
+
+    /* ============ SHARED CMS LIST & FORM STYLES ============ */
+    .cms-list {
+      margin-top: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .cms-empty {
+      padding: 1rem 1.15rem;
+      background: var(--ivory-soft);
+      border: 1px dashed var(--line);
+      font-size: 0.88rem;
+      color: var(--ink);
+      opacity: 0.78;
+    }
+
+    .cms-item {
+      border: 1px solid var(--line);
+      background: var(--ivory-soft);
+      padding: 0.9rem 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1rem;
+    }
+
+    .cms-item-main {
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    .cms-item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cms-order {
+      font-family: 'Fraunces', serif;
+      font-size: 0.85rem;
+      color: var(--sage-deep);
+      font-weight: 600;
+    }
+
+    .cms-item-title {
+      font-size: 0.95rem;
+      color: var(--olive);
+    }
+
+    .cms-item-sub {
+      margin-top: 0.25rem;
+      font-size: 0.82rem;
+      color: var(--ink);
+      opacity: 0.72;
+      word-break: break-word;
+    }
+
+    .cms-item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    .btn-mini {
+      min-height: 32px;
+      padding: 0.3rem 0.65rem;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      color: var(--olive);
+      font-size: 0.76rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .18s var(--ease), color .18s var(--ease), border-color .18s var(--ease);
+    }
+
+    .btn-mini:hover:not(:disabled) {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: var(--ivory-soft);
+    }
+
+    .btn-mini:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .btn-mini.is-danger {
+      color: #8b3a2b;
+      border-color: rgba(139, 58, 43, 0.32);
+    }
+
+    .btn-mini.is-danger:hover:not(:disabled) {
+      background: #8b3a2b;
+      border-color: #8b3a2b;
+      color: #fff;
+    }
+
+    .cms-subpanel {
+      margin-top: 1.5rem;
+      padding-top: 1.35rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .cms-subpanel h3 {
+      font-size: 1.15rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .cms-mini-icon {
+      width: 38px;
+      height: 38px;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--olive);
+      flex-shrink: 0;
+    }
+
+    .cms-mini-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .cms-select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.55rem 0.75rem;
+      background: var(--ivory-soft);
+      border: 1px solid var(--line);
+      color: var(--ink);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+    }
+
+    .cms-shot-row {
+      border: 1px solid var(--line);
+      background: var(--ivory-soft);
+      padding: 0.65rem 0.85rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    .cms-shot-thumb {
+      width: 78px;
+      height: 54px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      background: var(--paper);
+      flex-shrink: 0;
+    }
+
+    .cms-shot-info {
+      flex: 1 1 180px;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+
+    .cms-shot-alt {
+      font-size: 0.86rem;
+      color: var(--olive);
+    }
+
+    .cms-shot-path {
+      font-size: 0.75rem;
+      color: var(--ink);
+      opacity: 0.68;
+      word-break: break-all;
+    }
+
+    .cms-pending-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .cms-pending-thumb {
+      width: 84px;
+      height: 60px;
+      object-fit: cover;
+      border: 1px solid var(--sage-deep);
+      background: var(--paper);
+    }
+
+    .cms-stage-tabs {
+      margin-top: 1.15rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .cms-stage-tab {
+      min-height: 40px;
+      padding: 0.45rem 0.95rem;
+      background: var(--ivory-soft);
+      border: 1px solid var(--line);
+      color: var(--olive);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .cms-stage-tab.is-active {
+      background: var(--olive);
+      border-color: var(--olive);
+      color: var(--ivory-soft);
+    }
+
+    @media (max-width: 820px) {
+      .admin-body {
+        grid-template-columns: 1fr;
+      }
+      .panel-meta,
+      .editor-grid,
+      .upload-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .admin-actions {
+        width: 100%;
+        justify-content: space-between;
+      }
+      .admin-user {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ AUTHENTICATION GATE (VISIBLE UNTIL SESSION VERIFIED) ============ -->
+  <main class="auth-gate" id="authGate">
+    <section class="auth-card" aria-labelledby="authHeading">
+      <span class="auth-kicker">Portfolio Administration</span>
+      <h1 id="authHeading">Sign in to continue</h1>
+      <p class="auth-sub" id="authSub">Checking authentication session…</p>
+
+      <form class="auth-form" id="loginForm" hidden novalidate>
+        <div class="field">
+          <label for="loginEmail">Email</label>
+          <input type="email" id="loginEmail" name="email" autocomplete="email" placeholder="admin@example.com" required>
+        </div>
+        <div class="field">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" id="loginBtn">Sign In</button>
+        <p class="auth-status" id="authStatus" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="auth-foot">
+        <a href="index.html">← View Public Site</a>
+        <span style="opacity:0.55;">RLS Protected</span>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ PROTECTED DASHBOARD SHELL (HIDDEN WHEN UNAUTHENTICATED) ============ -->
+  <div class="admin-shell" id="adminShell" hidden>
+    <header class="admin-topbar">
+      <div class="admin-brand">
+        <span class="admin-mark">Nawfal</span>
+        <span class="admin-badge">Admin</span>
+      </div>
+      <div class="admin-actions">
+        <span class="admin-user" id="adminUserEmail"></span>
+        <a href="index.html" class="btn btn-ghost">View Public Site ↗</a>
+        <button type="button" class="btn btn-ghost" id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <div class="admin-body">
+      <aside class="admin-nav" aria-label="Portfolio sections">
+        <div class="admin-nav-head">Sections</div>
+        <div id="sectionNav" role="tablist" aria-orientation="vertical"></div>
+      </aside>
+
+      <main class="admin-panel" id="sectionPanel" aria-live="polite">
+        <div id="heroEditor">
+          <span class="panel-kicker">Section 01 · Singleton Record</span>
+          <h2>Hero Content</h2>
+          <p class="panel-desc">Update your Hero profile details, portrait image (`hero-assets`), résumé PDF (`resume-files`), and published visibility.</p>
+
+          <form class="editor-form" id="heroForm" novalidate>
+            <div class="editor-grid">
+              <div class="field" style="margin-bottom:0;">
+                <label for="heroFullName">Full Name</label>
+                <input type="text" id="heroFullName" name="full_name" placeholder="Nawfal Abdul Kadar F" required>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="heroRole">Professional Role</label>
+                <input type="text" id="heroRole" name="role" placeholder="Aspiring DevOps and Cloud Engineer" required>
+              </div>
+            </div>
+
+            <div class="field" style="margin-bottom:0;">
+              <label for="heroTagline">Tagline</label>
+              <textarea id="heroTagline" name="tagline" placeholder="Building a foundation in systems, automation and cloud technologies." required></textarea>
+            </div>
+
+            <div class="upload-grid">
+              <div class="upload-box">
+                <span class="upload-box-label">Profile Image (JPG, JPEG, PNG, WEBP · Max 5 MB)</span>
+                <div class="upload-preview-frame">
+                  <img id="heroImagePreview" src="assets/images/hero-portrait.png" alt="Hero portrait preview">
+                </div>
+                <span class="upload-meta" id="heroImagePathLabel">Current: Static fallback (assets/images/hero-portrait.png)</span>
+                <input class="upload-input" type="file" id="heroImageFile" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+              </div>
+
+              <div class="upload-box">
+                <span class="upload-box-label">Résumé PDF (PDF Only · Max 10 MB)</span>
+                <p class="upload-meta" id="heroResumePathLabel">Current: Static fallback (assets/docs/Nawfal-Resume.pdf)</p>
+                <a class="resume-link-inline" id="heroResumeCurrentLink" href="assets/docs/Nawfal-Resume.pdf" target="_blank" rel="noopener">Open Current Résumé ↗</a>
+                <input class="upload-input" type="file" id="heroResumeFile" accept=".pdf,application/pdf">
+                <span class="upload-meta" id="heroResumeFileName">No new PDF selected.</span>
+              </div>
+            </div>
+
+            <div class="publish-row">
+              <label class="publish-toggle">
+                <input type="checkbox" id="heroPublished" checked>
+                <span>Publish Hero content on public portfolio</span>
+              </label>
+              <span class="publish-pill" id="heroPublishPill">Published</span>
+            </div>
+
+            <div class="editor-actions">
+              <button type="submit" class="btn btn-primary" id="heroSaveBtn">Save Changes</button>
+              <span class="editor-status" id="heroFormStatus" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+
+        <!-- SECTION 02: ABOUT ME -->
+        <div id="aboutEditor" hidden>
+          <span class="panel-kicker">Section 02 · about_content</span>
+          <h2>About Me</h2>
+          <p class="panel-desc">Add, edit, reorder, publish/unpublish, and delete About Me narrative blocks.</p>
+
+          <div class="cms-list" id="aboutList"></div>
+
+          <div class="cms-subpanel">
+            <h3 id="aboutFormHeading">Add About Block</h3>
+            <form class="editor-form" id="aboutForm" novalidate style="margin-top:0;">
+              <div class="field" style="margin-bottom:0;">
+                <label for="aboutTitle">Block Title / Subtitle</label>
+                <input type="text" id="aboutTitle" placeholder="Grounded in fundamentals, building toward the cloud.">
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="aboutContent">Content</label>
+                <textarea id="aboutContent" placeholder="Write paragraph(s) for this About block..." required></textarea>
+              </div>
+              <div class="publish-row">
+                <label class="publish-toggle">
+                  <input type="checkbox" id="aboutPublished" checked>
+                  <span>Publish this block</span>
+                </label>
+              </div>
+              <div class="editor-actions">
+                <button type="submit" class="btn btn-primary" id="aboutSaveBtn">Add Block</button>
+                <button type="button" class="btn btn-ghost" id="aboutCancelBtn" hidden>Cancel Edit</button>
+                <span class="editor-status" id="aboutStatus" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- SECTION 03: TECHNICAL STACK -->
+        <div id="skillsEditor" hidden>
+          <span class="panel-kicker">Section 03 · skills</span>
+          <h2>Technical Stack</h2>
+          <p class="panel-desc">Add, edit, reorder, publish/unpublish, and delete skills with monochrome SVG icons.</p>
+
+          <div class="cms-list" id="skillsList"></div>
+
+          <div class="cms-subpanel">
+            <h3 id="skillFormHeading">Add Skill</h3>
+            <form class="editor-form" id="skillForm" novalidate style="margin-top:0;">
+              <div class="editor-grid">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="skillName">Skill Name</label>
+                  <input type="text" id="skillName" placeholder="Python" required>
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="skillCategory">Category</label>
+                  <input type="text" id="skillCategory" placeholder="Languages / Systems / DevOps">
+                </div>
+              </div>
+              <div class="editor-grid" style="align-items:end;">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="skillIconKey">Icon Key</label>
+                  <select class="cms-select" id="skillIconKey">
+                    <option value="python">python</option>
+                    <option value="linux">linux</option>
+                    <option value="bash">bash</option>
+                    <option value="git">git</option>
+                    <option value="ssh">ssh</option>
+                    <option value="github">github</option>
+                    <option value="cloud">cloud</option>
+                    <option value="docker">docker</option>
+                    <option value="database">database</option>
+                    <option value="code" selected>code (generic fallback)</option>
+                  </select>
+                </div>
+                <div style="display:flex;align-items:center;gap:0.75rem;">
+                  <span class="cms-mini-icon" id="skillIconPreview" aria-hidden="true"></span>
+                  <span class="upload-meta">Icon Preview</span>
+                </div>
+              </div>
+              <div class="publish-row">
+                <label class="publish-toggle">
+                  <input type="checkbox" id="skillPublished" checked>
+                  <span>Publish this skill</span>
+                </label>
+              </div>
+              <div class="editor-actions">
+                <button type="submit" class="btn btn-primary" id="skillSaveBtn">Add Skill</button>
+                <button type="button" class="btn btn-ghost" id="skillCancelBtn" hidden>Cancel Edit</button>
+                <span class="editor-status" id="skillsStatus" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- SECTION 04: PROJECTS -->
+        <div id="projectsEditor" hidden>
+          <span class="panel-kicker">Section 04 · projects &amp; project_images</span>
+          <h2>Projects</h2>
+          <p class="panel-desc">Manage projects and upload, replace, reorder, or remove screenshots (`project-images` bucket).</p>
+
+          <div class="cms-list" id="projectsList"></div>
+
+          <div class="cms-subpanel">
+            <h3 id="projFormHeading">Add Project</h3>
+            <form class="editor-form" id="projectForm" novalidate style="margin-top:0;">
+              <div class="field" style="margin-bottom:0;">
+                <label for="projTitle">Project Title</label>
+                <input type="text" id="projTitle" placeholder="HazardIQ" required>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="projDesc">Description</label>
+                <textarea id="projDesc" placeholder="Describe the project..."></textarea>
+              </div>
+              <div class="editor-grid">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="projTech">Technologies (comma-separated)</label>
+                  <input type="text" id="projTech" placeholder="Python, Linux, Docker">
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="projTags">Tags (comma-separated)</label>
+                  <input type="text" id="projTags" placeholder="AI, GIS, Decision Support">
+                </div>
+              </div>
+              <div class="editor-grid">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="projGithub">GitHub URL</label>
+                  <input type="url" id="projGithub" placeholder="https://github.com/...">
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="projLive">Live URL</label>
+                  <input type="url" id="projLive" placeholder="https://...">
+                </div>
+              </div>
+              <div class="publish-row">
+                <label class="publish-toggle">
+                  <input type="checkbox" id="projPublished" checked>
+                  <span>Publish this project</span>
+                </label>
+              </div>
+              <div class="editor-actions">
+                <button type="submit" class="btn btn-primary" id="projSaveBtn">Add Project</button>
+                <button type="button" class="btn btn-ghost" id="projCancelBtn" hidden>Cancel Edit</button>
+                <span class="editor-status" id="projectsStatus" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+
+          <div class="cms-subpanel" id="projImagesPanel" hidden>
+            <h3>Project Screenshots (`project-images` · JPG/PNG/WEBP · Max 5 MB)</h3>
+            <div class="cms-list" id="projImagesList" style="margin-top:0.5rem;"></div>
+            <div class="upload-box" style="margin-top:1rem;">
+              <span class="upload-box-label">Upload New Screenshot(s)</span>
+              <div class="editor-grid">
+                <input class="upload-input" type="file" id="projImageFile" multiple accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp">
+                <input type="text" id="projImageAlt" placeholder="Alt text / tab label (e.g. Command Console)" style="min-height:40px;padding:0.45rem 0.7rem;border:1px solid var(--line);background:var(--paper);">
+              </div>
+              <div class="cms-pending-grid" id="projPendingPreview"></div>
+              <div>
+                <button type="button" class="btn btn-ghost" id="projImageUploadBtn">Upload Screenshots</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 05: CERTIFICATES -->
+        <div id="certificatesEditor" hidden>
+          <span class="panel-kicker">Section 05 · certificates</span>
+          <h2>Certificates</h2>
+          <p class="panel-desc">Manage certificates and PDF uploads (`certificate-pdfs` bucket, max 15 MB). Public 3D container depot styles are mapped automatically.</p>
+
+          <div class="cms-list" id="certsList"></div>
+
+          <div class="cms-subpanel">
+            <h3 id="certFormHeading">Add Certificate</h3>
+            <form class="editor-form" id="certForm" novalidate style="margin-top:0;">
+              <div class="editor-grid">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="certTitle">Certificate Title</label>
+                  <input type="text" id="certTitle" placeholder="Cloud Computing Internship" required>
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="certIssuer">Issuing Organization</label>
+                  <input type="text" id="certIssuer" placeholder="Codec Technologies Pvt. Ltd." required>
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="certIssueDate">Issue Date / Details</label>
+                <input type="text" id="certIssueDate" placeholder="2026-09-11 or 11 Aug – 11 Sep 2026">
+              </div>
+              <div class="upload-box">
+                <span class="upload-box-label">Certificate PDF (PDF Only · Max 15 MB)</span>
+                <a class="resume-link-inline" id="certCurrentPdfLink" href="#" target="_blank" rel="noopener" hidden>Open Current PDF ↗</a>
+                <input class="upload-input" type="file" id="certPdfFile" accept=".pdf,application/pdf">
+                <span class="upload-meta" id="certPdfName">PDF required when adding a new certificate (max 15 MB).</span>
+              </div>
+              <div class="publish-row">
+                <label class="publish-toggle">
+                  <input type="checkbox" id="certPublished" checked>
+                  <span>Publish this certificate</span>
+                </label>
+              </div>
+              <div class="editor-actions">
+                <button type="submit" class="btn btn-primary" id="certSaveBtn">Add Certificate</button>
+                <button type="button" class="btn btn-ghost" id="certCancelBtn" hidden>Cancel Edit</button>
+                <span class="editor-status" id="certsStatus" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <!-- SECTION 06: ACADEMIC JOURNEY -->
+        <div id="educationEditor" hidden>
+          <span class="panel-kicker">Section 06 · education &amp; academic_semesters</span>
+          <h2>Academic Journey</h2>
+          <p class="panel-desc">Manage the three singleton stages (`schooling`, `higher_secondary`, `engineering`) and Engineering semesters for the 3D split-flap board.</p>
+
+          <div class="cms-stage-tabs" id="eduStageTabs" role="tablist">
+            <button type="button" class="cms-stage-tab" data-stage="schooling" role="tab">01 Schooling</button>
+            <button type="button" class="cms-stage-tab" data-stage="higher_secondary" role="tab">02 Higher Secondary</button>
+            <button type="button" class="cms-stage-tab is-active" data-stage="engineering" role="tab">03 Engineering</button>
+          </div>
+
+          <div style="margin-top:0.85rem;">
+            <span class="publish-pill" id="eduStageBadge">Loading…</span>
+          </div>
+
+          <form class="editor-form" id="eduForm" novalidate style="margin-top:1rem;">
+            <div class="editor-grid">
+              <div class="field" style="margin-bottom:0;">
+                <label for="eduInstitution">Institution</label>
+                <input type="text" id="eduInstitution" required>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="eduQualification">Qualification / Degree</label>
+                <input type="text" id="eduQualification">
+              </div>
+            </div>
+            <div class="editor-grid">
+              <div class="field" style="margin-bottom:0;">
+                <label for="eduStartYear">Start Year</label>
+                <input type="text" id="eduStartYear" placeholder="2025">
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="eduEndYear">End Year</label>
+                <input type="text" id="eduEndYear" placeholder="2029">
+              </div>
+            </div>
+            <div class="editor-grid">
+              <div class="field" style="margin-bottom:0;">
+                <label for="eduScoreValue">Score Value</label>
+                <input type="text" id="eduScoreValue" placeholder="8.07/10 or 85.5">
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="eduScoreType">Score Type</label>
+                <input type="text" id="eduScoreType" placeholder="CGPA or %">
+              </div>
+            </div>
+            <div class="editor-grid">
+              <div class="field" style="margin-bottom:0;">
+                <label for="eduDescription">Description (Optional)</label>
+                <input type="text" id="eduDescription">
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="eduOrder">Display Order</label>
+                <input type="number" id="eduOrder" min="1" value="1">
+              </div>
+            </div>
+            <div class="publish-row">
+              <label class="publish-toggle">
+                <input type="checkbox" id="eduPublished" checked>
+                <span>Publish this stage</span>
+              </label>
+            </div>
+            <div class="editor-actions">
+              <button type="submit" class="btn btn-primary" id="eduSaveBtn">Save Stage</button>
+              <span class="editor-status" id="eduStatus" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+
+          <div class="cms-subpanel" id="eduSemPanel">
+            <h3>Engineering Semesters</h3>
+            <p class="upload-meta" id="eduSemHint"></p>
+            <div class="cms-list" id="semList" style="margin-top:0.85rem;"></div>
+
+            <form class="editor-form" id="semForm" novalidate style="margin-top:1.15rem;">
+              <div class="editor-grid">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="semNumber">Semester Number</label>
+                  <input type="number" id="semNumber" min="1" placeholder="1" required>
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="semLabel">Semester Label</label>
+                  <input type="text" id="semLabel" placeholder="Semester 01">
+                </div>
+              </div>
+              <div class="editor-grid">
+                <div class="field" style="margin-bottom:0;">
+                  <label for="semAcademicYear">Academic Year</label>
+                  <input type="text" id="semAcademicYear" placeholder="2025–2026">
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <label for="semCgpa">GPA / CGPA (leave blank if current/upcoming)</label>
+                  <input type="text" id="semCgpa" placeholder="8.32">
+                </div>
+              </div>
+              <div class="field" style="margin-bottom:0;">
+                <label for="semStatusSelect">Status</label>
+                <select class="cms-select" id="semStatusSelect">
+                  <option value="completed">completed</option>
+                  <option value="current">current</option>
+                  <option value="upcoming">upcoming</option>
+                </select>
+              </div>
+              <div class="publish-row">
+                <label class="publish-toggle">
+                  <input type="checkbox" id="semPublished" checked>
+                  <span>Publish this semester</span>
+                </label>
+              </div>
+              <div class="editor-actions">
+                <button type="submit" class="btn btn-primary" id="semSaveBtn">Add Semester</button>
+                <button type="button" class="btn btn-ghost" id="semCancelBtn" hidden>Cancel Edit</button>
+                <span class="editor-status" id="semStatusMsg" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module">
+    import { createPortfolioClient, resolveBucketUrl } from './supabase-client.js';
+    import {
+      initAboutEditor,
+      initSkillsEditor,
+      initProjectsEditor,
+      initCertificatesEditor,
+      initEducationEditor
+    } from './admin-sections.js';
+
+    const SECTIONS = [
+      {
+        id: 'hero',
+        num: '01',
+        title: 'Hero',
+        desc: 'Placeholder for editing hero profile details, replacing the profile portrait, and updating the downloadable résumé PDF.',
+        tables: 'hero_content',
+        buckets: 'hero-assets, resume-files'
+      },
+      {
+        id: 'about',
+        num: '02',
+        title: 'About Me',
+        desc: 'Placeholder for adding, editing, and removing About Me heading, subtitle, and narrative paragraphs.',
+        tables: 'about_content',
+        buckets: 'None'
+      },
+      {
+        id: 'skills',
+        num: '03',
+        title: 'Technical Stack',
+        desc: 'Placeholder for adding, editing, reordering, and deleting technical stack skills.',
+        tables: 'skills',
+        buckets: 'None'
+      },
+      {
+        id: 'projects',
+        num: '04',
+        title: 'Projects',
+        desc: 'Placeholder for managing portfolio projects and uploading one or multiple screenshots per project.',
+        tables: 'projects, project_images',
+        buckets: 'project-images'
+      },
+      {
+        id: 'certificates',
+        num: '05',
+        title: 'Certificates',
+        desc: 'Placeholder for adding, editing, and deleting certificates with PDF uploads while preserving the 3D container depot.',
+        tables: 'certificates',
+        buckets: 'certificate-pdfs'
+      },
+      {
+        id: 'education',
+        num: '06',
+        title: 'Academic Journey',
+        desc: 'Placeholder for managing Schooling, Higher Secondary, Engineering, and individual semester GPA records for the 3D flipboard.',
+        tables: 'education, academic_semesters',
+        buckets: 'None'
+      }
+    ];
+
+    const authGate = document.getElementById('authGate');
+    const authSub = document.getElementById('authSub');
+    const loginForm = document.getElementById('loginForm');
+    const loginEmail = document.getElementById('loginEmail');
+    const loginPassword = document.getElementById('loginPassword');
+    const loginBtn = document.getElementById('loginBtn');
+    const authStatus = document.getElementById('authStatus');
+
+    const adminShell = document.getElementById('adminShell');
+    const adminUserEmail = document.getElementById('adminUserEmail');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const sectionNav = document.getElementById('sectionNav');
+    const heroEditorEl = document.getElementById('heroEditor');
+    const sectionPanels = {
+      hero: heroEditorEl,
+      about: document.getElementById('aboutEditor'),
+      skills: document.getElementById('skillsEditor'),
+      projects: document.getElementById('projectsEditor'),
+      certificates: document.getElementById('certificatesEditor'),
+      education: document.getElementById('educationEditor')
+    };
+
+    const heroForm = document.getElementById('heroForm');
+    const heroFullName = document.getElementById('heroFullName');
+    const heroRole = document.getElementById('heroRole');
+    const heroTagline = document.getElementById('heroTagline');
+    const heroImageFile = document.getElementById('heroImageFile');
+    const heroImagePreview = document.getElementById('heroImagePreview');
+    const heroImagePathLabel = document.getElementById('heroImagePathLabel');
+    const heroResumeFile = document.getElementById('heroResumeFile');
+    const heroResumePathLabel = document.getElementById('heroResumePathLabel');
+    const heroResumeCurrentLink = document.getElementById('heroResumeCurrentLink');
+    const heroResumeFileName = document.getElementById('heroResumeFileName');
+    const heroPublished = document.getElementById('heroPublished');
+    const heroPublishPill = document.getElementById('heroPublishPill');
+    const heroSaveBtn = document.getElementById('heroSaveBtn');
+    const heroFormStatus = document.getElementById('heroFormStatus');
+
+    const supabase = createPortfolioClient({ persistSession: true });
+    let activeSectionId = SECTIONS[0].id;
+    let heroRecord = null;
+    let pendingImageObjectUrl = null;
+
+    const MAX_IMAGE_BYTES = 5 * 1024 * 1024;
+    const MAX_PDF_BYTES = 10 * 1024 * 1024;
+    const ALLOWED_IMAGE_TYPES = new Set(['image/jpeg', 'image/png', 'image/webp']);
+    const ALLOWED_IMAGE_EXT = /\.(jpe?g|png|webp)$/i;
+
+    function setHeroStatus(msg, isError = false) {
+      heroFormStatus.textContent = msg || '';
+      heroFormStatus.classList.toggle('is-error', Boolean(isError));
+    }
+
+    function updatePublishPill() {
+      const pub = heroPublished.checked;
+      heroPublishPill.textContent = pub ? 'Published' : 'Unpublished';
+      heroPublishPill.classList.toggle('is-draft', !pub);
+    }
+
+    function pickKey(record, candidates, fallbackKey) {
+      if (record) {
+        for (const k of candidates) {
+          if (Object.prototype.hasOwnProperty.call(record, k)) return k;
+        }
+      }
+      return fallbackKey;
+    }
+
+    function isBucketPath(val) {
+      return Boolean(val) && !/^https?:\/\//i.test(val) && !val.startsWith('assets/');
+    }
+
+    function sanitizeFileName(name) {
+      return String(name || 'file').toLowerCase().replace(/[^a-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '');
+    }
+
+    function populateHeroForm(record) {
+      if (pendingImageObjectUrl) {
+        URL.revokeObjectURL(pendingImageObjectUrl);
+        pendingImageObjectUrl = null;
+      }
+      heroImageFile.value = '';
+      heroResumeFile.value = '';
+      heroResumeFileName.textContent = 'No new PDF selected.';
+
+      if (!record) {
+        heroFullName.value = 'Nawfal Abdul Kadar F';
+        heroRole.value = 'Aspiring DevOps and Cloud Engineer';
+        heroTagline.value = 'Building a foundation in systems, automation and cloud technologies.';
+        heroImagePreview.src = 'assets/images/hero-portrait.png';
+        heroImagePathLabel.textContent = 'Current: Static fallback (assets/images/hero-portrait.png)';
+        heroResumeCurrentLink.href = 'assets/docs/Nawfal-Resume.pdf';
+        heroResumePathLabel.textContent = 'Current: Static fallback (assets/docs/Nawfal-Resume.pdf)';
+        heroPublished.checked = true;
+        updatePublishPill();
+        return;
+      }
+
+      heroFullName.value = record.full_name ?? record.display_name ?? record.name ?? '';
+      heroRole.value = record.role ?? record.professional_role ?? record.headline ?? '';
+      heroTagline.value = record.tagline ?? record.card_tagline ?? '';
+
+      const imgPath = record.profile_image_path ?? record.portrait_path ?? record.portrait_url ?? record.photo_url ?? record.image_url ?? '';
+      if (imgPath) {
+        heroImagePreview.src = resolveBucketUrl(supabase, 'hero-assets', imgPath, 'assets/images/hero-portrait.png');
+        heroImagePathLabel.textContent = 'Stored path: ' + imgPath;
+      } else {
+        heroImagePreview.src = 'assets/images/hero-portrait.png';
+        heroImagePathLabel.textContent = 'No custom portrait uploaded yet (using static fallback).';
+      }
+
+      const resPath = record.resume_pdf_path ?? record.resume_path ?? record.resume_url ?? record.resume_pdf_url ?? record.cv_url ?? '';
+      if (resPath) {
+        heroResumeCurrentLink.href = resolveBucketUrl(supabase, 'resume-files', resPath, 'assets/docs/Nawfal-Resume.pdf');
+        heroResumePathLabel.textContent = 'Stored path: ' + resPath;
+      } else {
+        heroResumeCurrentLink.href = 'assets/docs/Nawfal-Resume.pdf';
+        heroResumePathLabel.textContent = 'No custom résumé PDF uploaded yet (using static fallback).';
+      }
+
+      const pubVal = record.is_published ?? record.published ?? true;
+      heroPublished.checked = Boolean(pubVal);
+      updatePublishPill();
+    }
+
+    async function loadHeroRecord() {
+      setHeroStatus('Loading Hero record…', false);
+      const { data, error } = await supabase.from('hero_content').select('*').limit(1);
+      if (error) {
+        setHeroStatus('Failed to load hero_content: ' + error.message, true);
+        populateHeroForm(null);
+        return;
+      }
+      heroRecord = (Array.isArray(data) && data.length) ? data[0] : null;
+      populateHeroForm(heroRecord);
+      setHeroStatus(heroRecord ? '' : 'No Hero record in database yet — saving will create the singleton record.', false);
+    }
+
+    heroPublished.addEventListener('change', updatePublishPill);
+
+    heroImageFile.addEventListener('change', () => {
+      setHeroStatus('');
+      const file = heroImageFile.files && heroImageFile.files[0];
+      if (!file) return;
+      if (!ALLOWED_IMAGE_TYPES.has(file.type) && !ALLOWED_IMAGE_EXT.test(file.name)) {
+        setHeroStatus('Invalid image format. Please choose JPG, JPEG, PNG, or WEBP.', true);
+        heroImageFile.value = '';
+        return;
+      }
+      if (file.size > MAX_IMAGE_BYTES) {
+        setHeroStatus('Profile image exceeds 5 MB limit.', true);
+        heroImageFile.value = '';
+        return;
+      }
+      if (pendingImageObjectUrl) URL.revokeObjectURL(pendingImageObjectUrl);
+      pendingImageObjectUrl = URL.createObjectURL(file);
+      heroImagePreview.src = pendingImageObjectUrl;
+    });
+
+    heroResumeFile.addEventListener('change', () => {
+      setHeroStatus('');
+      const file = heroResumeFile.files && heroResumeFile.files[0];
+      if (!file) {
+        heroResumeFileName.textContent = 'No new PDF selected.';
+        return;
+      }
+      if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) {
+        setHeroStatus('Invalid résumé format. Please upload a PDF file only.', true);
+        heroResumeFile.value = '';
+        heroResumeFileName.textContent = 'No new PDF selected.';
+        return;
+      }
+      if (file.size > MAX_PDF_BYTES) {
+        setHeroStatus('Résumé PDF exceeds 10 MB limit.', true);
+        heroResumeFile.value = '';
+        heroResumeFileName.textContent = 'No new PDF selected.';
+        return;
+      }
+      const mb = (file.size / (1024 * 1024)).toFixed(2);
+      heroResumeFileName.textContent = 'Selected: ' + file.name + ' (' + mb + ' MB)';
+    });
+
+    heroForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fullName = heroFullName.value.trim();
+      const role = heroRole.value.trim();
+      const tagline = heroTagline.value.trim();
+
+      if (!fullName || !role || !tagline) {
+        setHeroStatus('Full name, professional role, and tagline are required.', true);
+        return;
+      }
+
+      const imgFile = heroImageFile.files && heroImageFile.files[0] ? heroImageFile.files[0] : null;
+      const pdfFile = heroResumeFile.files && heroResumeFile.files[0] ? heroResumeFile.files[0] : null;
+
+      heroSaveBtn.disabled = true;
+      heroSaveBtn.textContent = 'Saving…';
+      setHeroStatus('Saving Hero changes…', false);
+
+      const oldImgPath = heroRecord ? (heroRecord.profile_image_path ?? heroRecord.portrait_path ?? heroRecord.portrait_url ?? heroRecord.photo_url ?? heroRecord.image_url ?? '') : '';
+      const oldPdfPath = heroRecord ? (heroRecord.resume_pdf_path ?? heroRecord.resume_path ?? heroRecord.resume_url ?? heroRecord.resume_pdf_url ?? heroRecord.cv_url ?? '') : '';
+
+      let newImgPath = null;
+      let newPdfPath = null;
+
+      try {
+        if (imgFile) {
+          const path = 'hero-' + Date.now() + '-' + sanitizeFileName(imgFile.name);
+          const { error: upErr } = await supabase.storage.from('hero-assets').upload(path, imgFile, {
+            cacheControl: '3600',
+            upsert: false,
+            contentType: imgFile.type || 'image/png'
+          });
+          if (upErr) throw new Error('Profile image upload failed: ' + upErr.message);
+          newImgPath = path;
+        }
+
+        if (pdfFile) {
+          const path = 'resume-' + Date.now() + '-' + sanitizeFileName(pdfFile.name);
+          const { error: upErr } = await supabase.storage.from('resume-files').upload(path, pdfFile, {
+            cacheControl: '3600',
+            upsert: false,
+            contentType: 'application/pdf'
+          });
+          if (upErr) throw new Error('Résumé PDF upload failed: ' + upErr.message);
+          newPdfPath = path;
+        }
+
+        const kName = pickKey(heroRecord, ['full_name', 'display_name', 'name'], 'full_name');
+        const kRole = pickKey(heroRecord, ['role', 'professional_role', 'headline'], 'role');
+        const kTag = pickKey(heroRecord, ['tagline', 'card_tagline'], 'tagline');
+        const kImg = pickKey(heroRecord, ['profile_image_path', 'portrait_path', 'portrait_url', 'photo_url', 'image_url'], 'profile_image_path');
+        const kPdf = pickKey(heroRecord, ['resume_pdf_path', 'resume_path', 'resume_url', 'resume_pdf_url', 'cv_url'], 'resume_pdf_path');
+        const kPub = pickKey(heroRecord, ['is_published', 'published'], 'is_published');
+
+        const payload = {
+          [kName]: fullName,
+          [kRole]: role,
+          [kTag]: tagline,
+          [kPub]: heroPublished.checked
+        };
+        if (newImgPath) payload[kImg] = newImgPath;
+        if (newPdfPath) payload[kPdf] = newPdfPath;
+
+        let savedRow;
+        if (heroRecord && heroRecord.id !== undefined && heroRecord.id !== null) {
+          const { data, error: dbErr } = await supabase
+            .from('hero_content')
+            .update(payload)
+            .eq('id', heroRecord.id)
+            .select()
+            .single();
+          if (dbErr) throw new Error('Database update failed: ' + dbErr.message);
+          savedRow = data;
+        } else {
+          const { data, error: dbErr } = await supabase
+            .from('hero_content')
+            .insert([payload])
+            .select()
+            .single();
+          if (dbErr) throw new Error('Database insert failed: ' + dbErr.message);
+          savedRow = data;
+        }
+
+        // Only delete old Storage objects AFTER new upload & database update succeed
+        if (newImgPath && isBucketPath(oldImgPath) && oldImgPath !== newImgPath) {
+          const { error: rmErr } = await supabase.storage.from('hero-assets').remove([oldImgPath]);
+          if (rmErr) console.warn('Old hero image cleanup warning:', rmErr.message);
+        }
+        if (newPdfPath && isBucketPath(oldPdfPath) && oldPdfPath !== newPdfPath) {
+          const { error: rmErr } = await supabase.storage.from('resume-files').remove([oldPdfPath]);
+          if (rmErr) console.warn('Old résumé PDF cleanup warning:', rmErr.message);
+        }
+
+        heroRecord = savedRow;
+        populateHeroForm(heroRecord);
+        setHeroStatus('Hero changes saved successfully.', false);
+      } catch (err) {
+        // Roll back newly uploaded files if DB save or subsequent upload failed; never delete old files
+        if (newImgPath) {
+          await supabase.storage.from('hero-assets').remove([newImgPath]).catch(() => {});
+        }
+        if (newPdfPath) {
+          await supabase.storage.from('resume-files').remove([newPdfPath]).catch(() => {});
+        }
+        setHeroStatus(err.message || 'Failed to save Hero changes.', true);
+      } finally {
+        heroSaveBtn.disabled = false;
+        heroSaveBtn.textContent = 'Save Changes';
+      }
+    });
+
+    function setStatus(msg, isError = false) {
+      authStatus.textContent = msg || '';
+      authStatus.classList.toggle('is-error', Boolean(isError));
+    }
+
+    function renderSectionNav() {
+      sectionNav.innerHTML = '';
+      SECTIONS.forEach((sec) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'admin-nav-btn' + (sec.id === activeSectionId ? ' is-active' : '');
+        btn.setAttribute('role', 'tab');
+        btn.setAttribute('aria-selected', sec.id === activeSectionId ? 'true' : 'false');
+        btn.innerHTML = '<span class="admin-nav-num"></span><span></span>';
+        btn.querySelector('.admin-nav-num').textContent = sec.num;
+        btn.querySelector('span:last-child').textContent = sec.title;
+        btn.addEventListener('click', () => {
+          activeSectionId = sec.id;
+          renderSectionNav();
+          renderActiveSection();
+        });
+        sectionNav.appendChild(btn);
+      });
+    }
+
+    const cmsControllers = {
+      about: initAboutEditor(supabase),
+      skills: initSkillsEditor(supabase),
+      projects: initProjectsEditor(supabase),
+      certificates: initCertificatesEditor(supabase),
+      education: initEducationEditor(supabase)
+    };
+
+    function renderActiveSection() {
+      Object.keys(sectionPanels).forEach((id) => {
+        if (sectionPanels[id]) sectionPanels[id].hidden = id !== activeSectionId;
+      });
+    }
+
+    function showUnauthenticated(message) {
+      adminShell.hidden = true;
+      authGate.hidden = false;
+      loginForm.hidden = false;
+      authSub.textContent = 'Sign in with your Supabase admin email and password.';
+      adminUserEmail.textContent = '';
+      heroRecord = null;
+      if (message) setStatus(message, false);
+    }
+
+    function showAuthenticated(session) {
+      const wasHidden = adminShell.hidden;
+      authGate.hidden = true;
+      adminShell.hidden = false;
+      adminUserEmail.textContent = session.user.email || 'Authenticated user';
+      setStatus('');
+      renderSectionNav();
+      renderActiveSection();
+      if (wasHidden) {
+        loadHeroRecord();
+        Object.values(cmsControllers).forEach((ctrl) => ctrl.load());
+      }
+    }
+
+    async function syncSession() {
+      const { data, error } = await supabase.auth.getSession();
+      if (error || !data || !data.session || !data.session.user) {
+        showUnauthenticated();
+        return;
+      }
+      showAuthenticated(data.session);
+    }
+
+    supabase.auth.onAuthStateChange((_event, session) => {
+      if (session && session.user) {
+        showAuthenticated(session);
+      } else {
+        showUnauthenticated();
+      }
+    });
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = loginEmail.value.trim();
+      const password = loginPassword.value;
+      if (!email || !password) {
+        setStatus('Please enter both email and password.', true);
+        return;
+      }
+
+      loginBtn.disabled = true;
+      setStatus('Signing in…', false);
+
+      const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+      loginBtn.disabled = false;
+
+      if (error) {
+        setStatus(error.message || 'Sign-in failed.', true);
+        return;
+      }
+      if (data && data.session && data.session.user) {
+        loginPassword.value = '';
+        showAuthenticated(data.session);
+      } else {
+        setStatus('Unable to establish an authenticated session.', true);
+      }
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+      logoutBtn.disabled = true;
+      await supabase.auth.signOut();
+      logoutBtn.disabled = false;
+      showUnauthenticated('Signed out.');
+    });
+
+    window.__ADMIN_STATUS__ = {
+      isAuthenticated: () => !adminShell.hidden
+    };
+
+    syncSession();
+  </script>
+</body>
+</html>
