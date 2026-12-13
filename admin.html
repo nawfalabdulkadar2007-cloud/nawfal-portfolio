@@ -836,6 +836,7 @@
       </div>
       <div class="admin-actions">
         <span class="admin-user" id="adminUserEmail"></span>
+        <button type="button" class="btn btn-ghost" id="openMigrationBtn">Import Original Content</button>
         <a href="index.html" class="btn btn-ghost">View Public Site ↗</a>
         <button type="button" class="btn btn-ghost" id="logoutBtn">Logout</button>
       </div>
@@ -848,6 +849,33 @@
       </aside>
 
       <main class="admin-panel" id="sectionPanel" aria-live="polite">
+        <!-- ONE-TIME SAFE PORTFOLIO MIGRATION PANEL -->
+        <div id="migrationPanel" class="cms-subpanel" style="margin-top:0; margin-bottom:1.5rem;" hidden>
+          <div class="cms-item-head" style="justify-content:space-between; margin-bottom:0.5rem;">
+            <div>
+              <span class="panel-kicker">One-Time Safe Sync</span>
+              <h2 style="margin:0.15rem 0;">Import Original Portfolio Content</h2>
+            </div>
+            <button type="button" class="btn btn-ghost" id="closeMigrationBtn">Close ×</button>
+          </div>
+          <p class="panel-desc">Preview missing static portfolio items (Hero assets, About Me, Technical Stack, HazardIQ + screenshots, 7 Certificates, Academic Journey + semesters) before importing. Existing records and edits are never overwritten or deleted.</p>
+          <div class="editor-actions" style="margin-bottom:0.85rem;">
+            <button type="button" class="btn btn-ghost" id="analyzeMigrationBtn">Refresh Preview</button>
+            <span class="status-msg" id="migrationStatus" role="status" aria-live="polite"></span>
+          </div>
+          <div class="cms-list" id="migrationPreview"></div>
+          <div class="publish-row" style="margin-top:0.85rem;">
+            <label class="publish-toggle">
+              <input type="checkbox" id="migrationConfirmChk">
+              <span>I have reviewed the preview and confirm importing only missing original records</span>
+            </label>
+          </div>
+          <div class="editor-actions" style="margin-top:0.85rem;">
+            <button type="button" class="btn btn-primary" id="runMigrationBtn" disabled>Run Import Now</button>
+          </div>
+          <div id="migrationResults" style="margin-top:0.85rem;" hidden></div>
+        </div>
+
         <div id="heroEditor">
           <span class="panel-kicker">Section 01 · Singleton Record</span>
           <h2>Hero Content</h2>
@@ -1091,10 +1119,10 @@
                 <input type="text" id="certIssueDate" placeholder="2026-09-11 or 11 Aug – 11 Sep 2026">
               </div>
               <div class="upload-box">
-                <span class="upload-box-label">Certificate PDF (PDF Only · Max 15 MB)</span>
-                <a class="resume-link-inline" id="certCurrentPdfLink" href="#" target="_blank" rel="noopener" hidden>Open Current PDF ↗</a>
-                <input class="upload-input" type="file" id="certPdfFile" accept=".pdf,application/pdf">
-                <span class="upload-meta" id="certPdfName">PDF required when adding a new certificate (max 15 MB).</span>
+                <span class="upload-box-label">Certificate File (PDF, PNG, JPG, WEBP · Max 15 MB)</span>
+                <a class="resume-link-inline" id="certCurrentPdfLink" href="#" target="_blank" rel="noopener" hidden>Open Current File ↗</a>
+                <input class="upload-input" type="file" id="certPdfFile" accept=".pdf,.png,.jpg,.jpeg,.webp,application/pdf,image/png,image/jpeg,image/webp">
+                <span class="upload-meta" id="certPdfName">PDF or image (PNG/JPG/WEBP) required when adding a new certificate (max 15 MB).</span>
               </div>
               <div class="publish-row">
                 <label class="publish-toggle">
@@ -1241,6 +1269,7 @@
       initCertificatesEditor,
       initEducationEditor
     } from './admin-sections.js';
+    import { initMigrationManager } from './admin-migration.js';
 
     const SECTIONS = [
       {
@@ -1646,6 +1675,10 @@
       if (wasHidden) {
         loadHeroRecord();
         Object.values(cmsControllers).forEach((ctrl) => ctrl.load());
+        initMigrationManager(supabase, async () => {
+          await loadHeroRecord();
+          await Promise.all(Object.values(cmsControllers).map((ctrl) => ctrl.load()));
+        });
       }
     }
 

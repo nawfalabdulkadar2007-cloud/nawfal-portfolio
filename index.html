@@ -5288,10 +5288,21 @@ transform-origin: center bottom;
       if (skillRows && skillRows.length) {
         const grid = document.querySelector('#skills .stack-grid');
         if (grid) {
-          grid.innerHTML = '';
+          const STATIC_SKILL_NAMES = ['python', 'linux (ubuntu)', 'bash', 'git', 'putty / ssh', 'github'];
+          const hasAnyOriginal = skillRows.some(function (s) {
+            return STATIC_SKILL_NAMES.indexOf(String(s.name || s.title || s.label || '').trim().toLowerCase()) !== -1;
+          });
+          if (hasAnyOriginal) {
+            grid.innerHTML = '';
+          }
+          const existingLabels = new Set(
+            Array.from(grid.querySelectorAll('.stack-label')).map(function (el) {
+              return String(el.textContent || '').trim().toLowerCase();
+            })
+          );
           skillRows.forEach(function (s) {
             const label = s.name || s.title || s.label || '';
-            if (!label) return;
+            if (!label || existingLabels.has(label.trim().toLowerCase())) return;
             const card = document.createElement('div');
             card.className = 'stack-card reveal is-visible';
             card.innerHTML = '<div class="stack-icon-box" aria-hidden="true"></div><span class="stack-label"></span>';
@@ -5307,7 +5318,12 @@ transform-origin: center bottom;
         const wrap = document.querySelector('#work .wrap');
         const head = wrap ? wrap.querySelector('.section-head') : null;
         if (wrap && head) {
-          Array.from(wrap.querySelectorAll('.project')).forEach(function (el) { el.remove(); });
+          const hasOriginalProj = projectRows.some(function (p) {
+            return String(p.title || '').trim().toLowerCase() === 'hazardiq';
+          });
+          if (hasOriginalProj) {
+            Array.from(wrap.querySelectorAll('.project')).forEach(function (el) { el.remove(); });
+          }
           projectRows.forEach(function (proj) {
             const imgs = (projectImgRows || [])
               .filter(function (im) { return im.project_id === proj.id; })
@@ -5420,15 +5436,21 @@ transform-origin: center bottom;
       /* ---------- 5. Hydrate Certificates (`certificates` -> 3D Container Depot) ---------- */
       if (certRows && certRows.length && window.__DEPOT_BRIDGE__) {
         const templates = window.__DEPOT_BRIDGE__.certs;
+        const staticTitles = new Set(templates.map(function (t) { return String(t.title || '').trim().toLowerCase(); }));
+        const hasAnyOriginalCert = certRows.some(function (c) {
+          return staticTitles.has(String(c.title || '').trim().toLowerCase());
+        });
+        const baseOffset = hasAnyOriginalCert ? 0 : templates.length;
         const mappedCerts = certRows.map(function (c, idx) {
-          const tpl = templates[idx % templates.length];
+          const absIdx = baseOffset + idx;
+          const tpl = templates[absIdx % templates.length];
           const rawTitle = c.title || tpl.title;
           const words = rawTitle.toUpperCase().split(/\s+/).slice(0, 2);
           const fileUrl = resolveBucketUrl('certificate-pdfs', c.pdf_path || c.pdf_url || c.file_url || c.certificate_url, tpl.file);
           const previewUrl = resolveBucketUrl('certificate-pdfs', c.preview_url || c.image_url || c.thumbnail_url, '');
           return {
             id: String(c.slug || c.id || tpl.id),
-            num: String(idx + 1).padStart(2, '0'),
+            num: String(absIdx + 1).padStart(2, '0'),
             label: words.length ? words : tpl.label,
             shortLabel: c.short_label || ((c.issuer || '').split(/\s+/)[0] + ' · ' + rawTitle.split(/\s+/)[0]),
             size: tpl.size,
@@ -5443,10 +5465,10 @@ transform-origin: center bottom;
             issuer: c.issuer || c.organization || tpl.issuer,
             meta: c.issue_date || c.meta || c.issued_date || '',
             group: c.group || c.category || 'Certificate',
-            _has3D: idx < 7
+            _has3D: absIdx < 7
           };
         });
-        window.__DEPOT_BRIDGE__.updateCerts(mappedCerts);
+        window.__DEPOT_BRIDGE__.updateCerts(hasAnyOriginalCert ? mappedCerts : templates.concat(mappedCerts));
       }
 
       /* ---------- 6. Hydrate Academic Journey (`education` + `academic_semesters`) ---------- */
@@ -5511,7 +5533,19 @@ transform-origin: center bottom;
           };
         });
         const engStage = mappedStages.find(function (s) { return s.isEngineering; });
-        window.__FLIPBOARD_BRIDGE__.updateStages(mappedStages, engStage ? engStage._sems : []);
+        const staticStages = Array.isArray(window.__FLIPBOARD_BRIDGE__.stages) ? window.__FLIPBOARD_BRIDGE__.stages : [];
+        let finalStages = mappedStages;
+        if (mappedStages.length < staticStages.length) {
+          const presentKeys = new Set(mappedStages.map(function (s) { return String(s.boardTitle || '').toUpperCase(); }));
+          finalStages = staticStages.map(function (st) {
+            const match = mappedStages.find(function (m) { return String(m.boardTitle || '').toUpperCase() === String(st.boardTitle || '').toUpperCase(); });
+            return match || st;
+          }).concat(mappedStages.filter(function (m) {
+            return !staticStages.some(function (st) { return String(st.boardTitle || '').toUpperCase() === String(m.boardTitle || '').toUpperCase(); });
+          }));
+          if (presentKeys.size === 0) finalStages = mappedStages;
+        }
+        window.__FLIPBOARD_BRIDGE__.updateStages(finalStages, engStage ? engStage._sems : []);
       }
 
       window.__SUPABASE_STATUS__ = {

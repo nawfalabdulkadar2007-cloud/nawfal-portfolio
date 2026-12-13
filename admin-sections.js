@@ -852,13 +852,16 @@ export function initCertificatesEditor(supabase) {
     pubIn.checked = true;
   }
 
-  function validatePdf(file) {
+  const ALLOWED_CERT_TYPES = new Set(['application/pdf', 'image/png', 'image/jpeg', 'image/webp']);
+  const ALLOWED_CERT_EXT = /\.(pdf|png|jpe?g|webp)$/i;
+
+  function validateCertFile(file) {
     if (!file) return null;
-    if (file.type !== 'application/pdf' && !/\.pdf$/i.test(file.name)) {
-      return 'Invalid format. Only PDF files are allowed.';
+    if (!ALLOWED_CERT_TYPES.has(file.type) && !ALLOWED_CERT_EXT.test(file.name)) {
+      return 'Invalid format. Please upload PDF, PNG, JPG, or WEBP.';
     }
     if (file.size > MAX_CERT_PDF_BYTES) {
-      return 'Certificate PDF exceeds the 15 MB limit.';
+      return 'Certificate file exceeds the 15 MB limit.';
     }
     return null;
   }
@@ -867,10 +870,10 @@ export function initCertificatesEditor(supabase) {
     setStatus(statusEl, '');
     const file = pdfIn.files && pdfIn.files[0];
     if (!file) {
-      pdfNameEl.textContent = editingRow ? 'Leave empty to keep current PDF.' : 'PDF required when adding a new certificate (max 15 MB).';
+      pdfNameEl.textContent = editingRow ? 'Leave empty to keep current file.' : 'PDF or image (PNG/JPG/WEBP) required when adding a new certificate (max 15 MB).';
       return;
     }
-    const err = validatePdf(file);
+    const err = validateCertFile(file);
     if (err) {
       setStatus(statusEl, err, true);
       pdfIn.value = '';
@@ -899,7 +902,7 @@ export function initCertificatesEditor(supabase) {
           <p class="cms-item-sub"></p>
         </div>
         <div class="cms-item-actions">
-          <a class="btn-mini" href="${pdfUrl}" target="_blank" rel="noopener">Open PDF ↗</a>
+          <a class="btn-mini" href="${pdfUrl}" target="_blank" rel="noopener">Open File ↗</a>
           <button type="button" class="btn-mini" data-act="up" ${idx === 0 ? 'disabled' : ''}>↑</button>
           <button type="button" class="btn-mini" data-act="down" ${idx === rows.length - 1 ? 'disabled' : ''}>↓</button>
           <button type="button" class="btn-mini" data-act="toggle">${row.is_published ? 'Unpublish' : 'Publish'}</button>
@@ -996,11 +999,11 @@ export function initCertificatesEditor(supabase) {
       return;
     }
     if (!editingRow && !file) {
-      setStatus(statusEl, 'A PDF file upload is required when creating a new certificate.', true);
+      setStatus(statusEl, 'A certificate file (PDF, PNG, JPG, or WEBP) is required when creating a new certificate.', true);
       return;
     }
     if (file) {
-      const err = validatePdf(file);
+      const err = validateCertFile(file);
       if (err) {
         setStatus(statusEl, err, true);
         return;
@@ -1015,12 +1018,13 @@ export function initCertificatesEditor(supabase) {
     try {
       if (file) {
         const path = `cert-${Date.now()}-${sanitizeFileName(file.name)}`;
+        const mime = file.type || (/\.pdf$/i.test(file.name) ? 'application/pdf' : 'image/png');
         const { error: upErr } = await supabase.storage.from('certificate-pdfs').upload(path, file, {
           cacheControl: '3600',
           upsert: false,
-          contentType: 'application/pdf'
+          contentType: mime
         });
-        if (upErr) throw new Error('PDF upload failed: ' + upErr.message);
+        if (upErr) throw new Error('File upload failed: ' + upErr.message);
         newPdfPath = path;
       }
 
